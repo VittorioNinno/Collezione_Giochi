@@ -33,6 +33,7 @@ export class Grid {
     this.games = new Map();      // id → gioco mostrato
     this.highlightedId = null;
     this.expandedId = null;      // scheda espansa a tutta riga
+    this.isPicked = () => false; // impostato da main.js: il gioco è nella serata?
     this.canEdit = false;
     this.showStatus = false;
     this.firstRender = true;
@@ -261,6 +262,7 @@ export class Grid {
             <span>Di che cosa parla</span>
             <span class="chevron-btn" aria-hidden="true"><i class="ti ti-chevron-down"></i></span>
           </button>
+          <button class="pick-btn" type="button" data-pick aria-pressed="false" aria-label="Aggiungi ${escapeHtml(game.title)} alla serata" title="Aggiungi alla serata"><i class="ti ti-circle-plus"></i></button>
           ${this.canEdit ? `<button class="edit-btn" type="button" data-edit aria-label="Modifica ${escapeHtml(game.title)}"><i class="ti ti-pencil"></i></button>` : ''}
         </div>
         <div class="details-collapse" id="${detailsId}">
@@ -273,6 +275,29 @@ export class Grid {
         </div>
       </div>`;
     this.applyExpanded(el, expanded);
+    this.applyPicked(el, this.isPicked(game.id));
+  }
+
+  /** Segna una scheda come scelta per la serata (senza ridisegnarla). */
+  applyPicked(el, picked) {
+    el.classList.toggle('picked', picked);
+    const b = el.querySelector('[data-pick]');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(picked));
+    b.title = picked ? 'Togli dalla serata' : 'Aggiungi alla serata';
+    b.querySelector('i').className = `ti ${picked ? 'ti-circle-check' : 'ti-circle-plus'}`;
+  }
+
+  setPicked(id, picked) {
+    const el = this.cards.get(id);
+    if (!el) return;
+    this.applyPicked(el, picked);
+    if (picked && !reducedMotion()) {
+      el.querySelector('[data-pick] i')?.animate(
+        [{ transform: 'scale(0.4) rotate(-90deg)' }, { transform: 'scale(1.25)' }, { transform: 'none' }],
+        { duration: 380, easing: 'cubic-bezier(0.2, 1.3, 0.3, 1)' },
+      );
+    }
   }
 
   /** Imposta classi e attributi di una scheda espansa o chiusa. */
@@ -404,6 +429,11 @@ export class Grid {
     this.root.addEventListener('click', e => {
       const card = e.target.closest('.game-card');
       if (!card || card.classList.contains('leaving')) return;
+
+      if (e.target.closest('[data-pick]')) {
+        this.handlers.onPick?.(card.dataset.gameId);
+        return;
+      }
 
       if (e.target.closest('[data-edit]')) {
         const game = this.games.get(card.dataset.gameId);

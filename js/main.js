@@ -13,6 +13,7 @@ import { createState, persistState, resetState, activeFilterCount, filterGames }
 import { Grid } from './grid.js';
 import { Editor } from './editor.js';
 import { Transfer } from './transfer.js';
+import { Evening } from './evening.js';
 import { $, $$, escapeHtml, debounce, animateNumber, replayClass, toast, reducedMotion } from './ui.js';
 
 class App {
@@ -24,7 +25,16 @@ class App {
     this.filtersOpen = false;
     this.picking = false;
 
-    this.grid = new Grid($('#games-grid'), { onEdit: game => this.editor.open(game) });
+    this.grid = new Grid($('#games-grid'), {
+      onEdit: game => this.editor.open(game),
+      onPick: id => this.evening.toggle(id),
+    });
+    this.evening = new Evening({
+      getGames: () => this.games,
+      onToggle: (id, picked) => this.grid.setPicked(id, picked),
+      onViewChange: () => { this.grid.highlight(null); this.updateUI(); },
+    });
+    this.grid.isPicked = id => this.evening.has(id);
     this.editor = new Editor({
       getGames: () => this.games,
       currentStatus: () => (this.state.status === 'tutto' ? 'collezione' : this.state.status),
@@ -82,6 +92,7 @@ class App {
     this.rawSignature = signature;
     this.games = rawList.map(normalizeGame);
     this.updateUI(opts);
+    this.evening.render();
   }
 
   /** Aggiunge o aggiorna un gioco dopo il salvataggio, senza riscaricare tutto. */
@@ -159,7 +170,12 @@ class App {
 
   bindEvents() {
     const s = this.state;
-    const changed = () => { this.grid.highlight(null); this.updateUI(); };
+    const changed = () => {
+      // toccare un filtro fa uscire dalla vista "Serata"
+      if (this.evening.viewing) { this.evening.viewing = false; this.evening.fromLink = false; this.evening.render(); }
+      this.grid.highlight(null);
+      this.updateUI();
+    };
 
     $('#status-tabs').addEventListener('click', e => {
       const b = e.target.closest('[data-status]');
@@ -199,6 +215,7 @@ class App {
     });
 
     $('#pick-random').addEventListener('click', () => this.pickRandom());
+    document.querySelector('[data-evening-exit]').addEventListener('click', () => this.evening.setViewing(false));
     $('#reset-filters').addEventListener('click', () => {
       resetState(s);
       search.value = '';
@@ -306,13 +323,20 @@ class App {
     press('[data-tag]', b => s.tags.has(b.dataset.tag));
     $('#players-value').textContent = s.players === 0 ? 'Tutti' : s.players;
 
-    // Griglia e contatore
-    const list = filterGames(this.games, s);
+    // Griglia e contatore (in modalità "Serata" si vedono solo i giochi scelti, senza filtri)
+    const evening = this.evening.viewing;
+    const list = evening ? this.evening.games() : filterGames(this.games, s);
     const status = STATUSES.find(x => x.id === s.status);
-    this.grid.render(list, { emptyLabel: status.label, animate });
+    this.grid.setMode({ showStatus: evening || s.status === 'tutto' });
+    this.grid.render(list, { emptyLabel: evening ? 'questa serata' : status.label, animate });
+    document.body.classList.toggle('evening-view', evening);
+    $('#evening-banner').hidden = !evening;
+    $('#evening-banner-text').textContent = this.evening.fromLink
+      ? 'Ti hanno condiviso questi giochi per la serata.'
+      : 'Stai vedendo solo i giochi scelti per la serata.';
 
     const counter = $('#visible-count');
-    const label = n => `${n === 1 ? '1 gioco' : `${n} giochi`}${s.status === 'collezione' ? '' : ` · ${status.label}`}`;
+    const label = n => `${n === 1 ? '1 gioco' : `${n} giochi`}${evening ? ' · Serata' : s.status === 'collezione' ? '' : ` · ${status.label}`}`;
     if (counter.dataset.value !== String(list.length)) replayClass(counter, 'bump');
     animateNumber(counter, list.length, label);
     this.lastList = list;

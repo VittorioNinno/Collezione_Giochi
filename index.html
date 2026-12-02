@@ -120,6 +120,13 @@
       </div>
     </header>
 
+    <!-- Avviso della modalità "Serata" -->
+    <div id="evening-banner" class="evening-banner" hidden>
+      <i class="ti ti-moon-stars" aria-hidden="true"></i>
+      <span id="evening-banner-text">Stai vedendo solo i giochi scelti per la serata.</span>
+      <button type="button" class="btn-ghost" data-evening-exit><i class="ti ti-layout-grid" aria-hidden="true"></i><span>Torna al catalogo</span></button>
+    </div>
+
     <!-- Avvisi (es. "sei offline") -->
     <p id="notice" class="notice" role="status" hidden></p>
 
@@ -158,6 +165,22 @@
       <input id="import-file" type="file" accept=".csv,.json,text/csv,application/json" hidden />
     </footer>
   </div>
+
+  <!-- Barra "Serata": compare quando si sceglie almeno un gioco -->
+  <aside id="evening-bar" class="evening-bar" aria-label="Giochi per la serata" aria-hidden="true" inert>
+    <div class="evening-info">
+      <span class="evening-icon"><i class="ti ti-moon-stars" aria-hidden="true"></i></span>
+      <div>
+        <div class="evening-title"><b id="evening-count">0</b> <span id="evening-label">giochi per la serata</span></div>
+        <div id="evening-meta" class="evening-meta"></div>
+      </div>
+    </div>
+    <div class="evening-actions">
+      <button type="button" class="btn-secondary" data-evening="view" aria-pressed="false"></button>
+      <button type="button" class="btn-primary" data-evening="share"><i class="ti ti-share" aria-hidden="true"></i><span>Condividi</span></button>
+      <button type="button" class="btn-ghost icon-only" data-evening="clear" aria-label="Svuota la serata" title="Svuota la serata"><i class="ti ti-x"></i></button>
+    </div>
+  </aside>
 
   <!-- Pulsante "torna su" -->
   <button id="to-top" class="to-top" type="button" aria-label="Torna su"><i class="ti ti-arrow-up"></i></button>

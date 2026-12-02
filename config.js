@@ -17,5 +17,6 @@ export const CONFIG = {
     cache: 'collezione:cache',     // ultima lista scaricata (apertura istantanea)
     filters: 'collezione:filtri',  // filtri scelti
     token: 'collezione:accesso',   // gettone dell'area riservata (il PIN non viene salvato)
+    evening: 'collezione:serata',  // giochi scelti per la serata
   },
 };

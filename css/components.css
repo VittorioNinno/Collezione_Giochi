@@ -832,6 +832,110 @@
 .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .modal-actions-right { display: flex; gap: 8px; margin-left: auto; }
 
+/* ---------- Serata: pulsante sulla scheda ---------- */
+.pick-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pick-btn i { display: inline-block; }
+.pick-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* Scheda scelta: bordo ambra e piccolo segno in alto a destra */
+.game-card.picked { border-color: rgba(245, 158, 11, 0.55); box-shadow: var(--shadow-card), 0 0 0 1px rgba(245, 158, 11, 0.25), inset 0 1px 0 var(--highlight-top); }
+.game-card.picked .card-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 18px;
+  width: 14px;
+  height: 18px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); /* segnalibro */
+}
+.game-card.picked .diff-badge { margin-right: 18px; }
+
+/* ---------- Serata: avviso in cima e barra in basso ---------- */
+.evening-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -8px 0 18px;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--accent-bright);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.evening-banner > span { flex: 1; }
+.evening-banner .btn-ghost { color: var(--accent-bright); }
+
+.evening-bar {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(760px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(35, 41, 57, 0.97) 0%, rgba(24, 29, 41, 0.98) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.3), inset 0 1px 0 var(--highlight-top);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 24px) scale(0.97);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-spring), visibility 0s linear 0.35s;
+}
+.evening-bar.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.25s ease, transform 0.35s var(--ease-spring), visibility 0s;
+}
+
+.evening-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.evening-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--accent-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.evening-title { font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.evening-title b { display: inline-block; font-family: var(--font-display); font-size: 1.15rem; color: var(--accent-bright); font-variant-numeric: tabular-nums; }
+.evening-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.75rem; color: var(--text-secondary); }
+.evening-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.evening-meta i { color: var(--accent-bright); }
+.evening-meta .warn, .evening-meta .warn i { color: #fb7185; }
+.evening-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.evening-actions .btn-secondary, .evening-actions .btn-primary { padding: 9px 12px; }
+.icon-only { width: 38px; height: 38px; padding: 0; justify-content: center; font-size: 1.1rem; }
+
+/* con la barra aperta, "torna su", avvisi e fondo pagina si spostano più in alto */
+body.has-evening .to-top { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 84px); }
+body.has-evening .toast-stack { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 84px); }
+body.has-evening .container { padding-bottom: 120px; }
+
 /* ---------- Riepilogo importazione ---------- */
 .import-summary { display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); }
 .import-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -916,6 +1020,8 @@
   .details-trigger:hover { color: var(--text-primary); }
   .details-trigger:hover .chevron-btn { background: rgba(255, 255, 255, 0.09); border-color: var(--border-strong); color: var(--text-primary); }
   .edit-btn:hover { background: var(--accent-soft); color: var(--accent-bright); border-color: rgba(245, 158, 11, 0.4); }
+  .pick-btn:hover { background: var(--accent-soft); color: var(--accent-bright); border-color: rgba(245, 158, 11, 0.4); }
+  .pick-btn[aria-pressed="true"]:hover { background: var(--accent-bright); color: var(--on-accent); }
   .segmented button:hover { color: var(--text-primary); }
   .to-top:hover { border-color: var(--accent); color: var(--accent-bright); }
 }
@@ -980,5 +1086,17 @@
   .modal-body { padding: 18px; }
   .site-footer .btn-ghost { padding: 8px 10px; }
   .toast-stack { width: calc(100% - 32px); }
+  .evening-bar { flex-wrap: wrap; gap: 10px; padding: 10px; border-radius: 14px; }
+  .evening-info { flex: 1 1 100%; }
+  .evening-actions { flex: 1 1 100%; }
+  .evening-actions .btn-secondary, .evening-actions .btn-primary { flex: 1; justify-content: center; }
+  body.has-evening .to-top { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 134px); }
+  body.has-evening .toast-stack { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 134px); }
+  body.has-evening .container { padding-bottom: 170px; }
+  .evening-banner { flex-wrap: wrap; }
   .toast { max-width: 100%; }
 }
+
+/* In vista "Serata" la scheda di stato attiva non è in uso: la attenuiamo */
+body.evening-view .tab-indicator { opacity: 0.25; }
+body.evening-view .tab.active { color: var(--text-secondary); }
