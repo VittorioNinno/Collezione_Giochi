@@ -1,0 +1,112 @@
+/* =========================================================================
+   animations.css — tutte le animazioni del sito
+   Le animazioni delle schede (entrata, riordino, uscita) sono fatte in
+   JavaScript con la Web Animations API (js/grid.js), così partono solo
+   quando una scheda entra davvero e non a ogni pressione di tasto.
+   ========================================================================= */
+
+/* Riflesso che scorre sulle schede scheletro */
+@keyframes shimmer {
+  from { background-position: 150% 0, 0 0; }
+  to   { background-position: -50% 0, 0 0; }
+}
+.skeleton-card { animation: shimmer 1.4s linear infinite; }
+
+/* Icona del marchio: piccolo lancio di dado all'apertura della pagina */
+@keyframes brandIn {
+  0%   { transform: rotate(-90deg) scale(0.4); opacity: 0; }
+  60%  { transform: rotate(12deg) scale(1.08); opacity: 1; }
+  100% { transform: none; }
+}
+.brand-icon i { display: inline-block; animation: brandIn 0.7s var(--ease-spring) 0.1s backwards; }
+
+/* Intestazione che scende morbida all'apertura */
+@keyframes headerIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+.collection-header { animation: headerIn 0.45s var(--ease-out); }
+
+/* Dado del pulsante "Pesca un gioco" */
+@keyframes diceRoll {
+  0%   { transform: rotate(0deg) scale(1); }
+  40%  { transform: rotate(190deg) scale(1.25); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.btn-primary.rolling i { animation: diceRoll 0.45s cubic-bezier(0.3, 0.9, 0.4, 1) infinite; }
+
+/* Scheda estratta: piccolo "salto" e alone che pulsa due volte */
+@keyframes pickPop {
+  0%   { transform: scale(0.97); }
+  50%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+@keyframes pickGlow {
+  0%, 100% { box-shadow: 0 0 0 2px var(--accent-soft), 0 12px 32px rgba(245, 158, 11, 0.22); }
+  50%      { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.25), 0 16px 44px rgba(245, 158, 11, 0.38); }
+}
+.game-card.highlighted.just-picked { animation: pickPop 0.45s var(--ease-spring), pickGlow 1.2s ease-in-out 0.3s 2; }
+
+/* Numero del contatore che "rimbalza" quando cambia */
+@keyframes bump {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.count-badge.bump, .filter-count.bump { animation: bump 0.3s var(--ease-out); }
+
+/* Finestre: entrata e uscita */
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes modalOut {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+.modal[open] { animation: modalIn 0.26s var(--ease-out); }
+.modal[open]::backdrop { animation: fadeIn 0.26s ease; }
+.modal.closing { animation: modalOut 0.18s ease forwards; }
+.modal.closing::backdrop { animation: fadeOut 0.18s ease forwards; }
+
+/* Campo con errore: piccola scossa */
+@keyframes shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.shake { animation: shake 0.35s ease; }
+
+/* Avvisi a comparsa */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes toastOut {
+  to { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+.toast { animation: toastIn 0.3s var(--ease-spring); }
+.toast.leaving { animation: toastOut 0.22s ease forwards; }
+
+/* Stato vuoto: l'icona ondeggia piano */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+.empty-state { animation: fadeIn 0.3s ease; }
+.empty-state i { animation: float 2.6s ease-in-out infinite; }
+
+/* ---------- Chi preferisce meno movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

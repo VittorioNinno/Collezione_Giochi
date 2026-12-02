@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>La mia collezione di giochi</title>
+  <meta name="description" content="Collezione di giochi da tavolo: filtra per giocatori, durata e difficoltà e scopri cosa giocare stasera." />
+  <meta name="theme-color" content="#0c0e14" />
+  <meta property="og:title" content="La mia collezione di giochi" />
+  <meta property="og:description" content="Cosa giochiamo stasera? Filtra per giocatori, tempo e difficoltà." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Font: Outfit (titoli e numeri) + Plus Jakarta Sans (interfaccia e testo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+
+  <!-- Icone Tabler: versione bloccata alla 3.x, così un aggiornamento futuro non rompe le icone -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css" />
+
+  <!-- Stili del sito -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Sfondo decorativo su un livello fisso: non viene ridisegnato durante lo scorrimento -->
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="container">
+    <!-- ===================== INTESTAZIONE ===================== -->
+    <header class="collection-header">
+      <div class="header-top">
+        <div class="title-group">
+          <span class="brand-icon" aria-hidden="true"><i class="ti ti-dice-5"></i></span>
+          <div class="title-text">
+            <h1>La mia collezione</h1>
+            <span id="visible-count" class="count-badge" aria-live="polite">…</span>
+          </div>
+        </div>
+
+        <!-- Schede di stato: generate da js/main.js -->
+        <nav id="status-tabs" class="status-tabs" aria-label="Stato collezione"></nav>
+      </div>
+
+      <!-- Barra degli strumenti -->
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="ti ti-search" aria-hidden="true"></i>
+          <input id="search-input" type="search" class="search-input"
+                 placeholder="Cerca un titolo, meccanica o parola…" aria-label="Cerca" autocomplete="off" />
+          <kbd class="search-hint" aria-hidden="true">/</kbd>
+        </div>
+
+        <div id="sort-dropdown" class="custom-select">
+          <button id="sort-trigger" class="select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <i class="ti ti-arrows-sort" aria-hidden="true"></i>
+            <span id="sort-label">Dalla A alla Z</span>
+            <i class="ti ti-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div id="sort-menu" class="select-menu" role="listbox" aria-label="Ordina"></div>
+        </div>
+
+        <button id="toggle-filters" class="btn-secondary" type="button" aria-expanded="false" aria-controls="filters-collapse">
+          <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+          <span>Filtri</span>
+          <span id="filter-count-badge" class="filter-count" hidden>0</span>
+        </button>
+
+        <button id="pick-random" class="btn-primary" type="button">
+          <i class="ti ti-dice-5" aria-hidden="true"></i>
+          <span>Pesca un gioco</span>
+        </button>
+
+        <button id="add-game" class="btn-secondary btn-add" type="button" hidden>
+          <i class="ti ti-plus" aria-hidden="true"></i>
+          <span>Aggiungi</span>
+        </button>
+
+        <button id="reset-filters" class="btn-ghost" type="button">
+          <i class="ti ti-rotate" aria-hidden="true"></i>
+          <span>Azzera</span>
+        </button>
+      </div>
+
+      <!-- Scorciatoie "Stasera": generate da js/main.js -->
+      <div id="quick-presets" class="quick-presets">
+        <span class="presets-label"><i class="ti ti-sparkles" aria-hidden="true"></i> Stasera</span>
+      </div>
+
+      <!-- Filtri avanzati (pannello che si apre e si chiude) -->
+      <div id="filters-collapse" class="filters-collapse">
+        <div class="filters-collapse-inner">
+          <section class="advanced-filters" aria-label="Filtri avanzati">
+            <div class="filter-row">
+              <span class="filter-label"><i class="ti ti-users" aria-hidden="true"></i> Giocatori</span>
+              <div class="filter-options">
+                <div class="stepper">
+                  <button id="players-dec" type="button" aria-label="Meno giocatori"><i class="ti ti-minus"></i></button>
+                  <span id="players-value" aria-live="polite">Tutti</span>
+                  <button id="players-inc" type="button" aria-label="Più giocatori"><i class="ti ti-plus"></i></button>
+                </div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-label"><i class="ti ti-clock" aria-hidden="true"></i> Durata</span>
+              <div id="duration-options" class="filter-options"></div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-label"><i class="ti ti-flame" aria-hidden="true"></i> Difficoltà</span>
+              <div id="difficulty-options" class="filter-options"></div>
+            </div>
+            <div class="filter-row">
+              <span class="filter-label"><i class="ti ti-tags" aria-hidden="true"></i> Categorie</span>
+              <div id="tag-options" class="filter-options"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </header>
+
+    <!-- Avvisi (es. "sei offline") -->
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <!-- ===================== GRIGLIA DEI GIOCHI ===================== -->
+    <!-- Le schede "scheletro" si vedono solo durante il primo caricamento -->
+    <main id="games-grid" class="games-grid" aria-busy="true">
+      <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+      <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+    </main>
+
+    <footer class="site-footer">
+      <button id="lock-button" class="btn-ghost" type="button" hidden>
+        <i class="ti ti-lock" aria-hidden="true"></i><span>Area riservata</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Pulsante "torna su" -->
+  <button id="to-top" class="to-top" type="button" aria-label="Torna su"><i class="ti ti-arrow-up"></i></button>
+
+  <!-- ===================== FINESTRA: PIN ===================== -->
+  <dialog id="pin-dialog" class="modal modal-sm" aria-labelledby="pin-title">
+    <form id="pin-form" class="modal-body" novalidate>
+      <div class="modal-head">
+        <span class="modal-icon"><i class="ti ti-lock" aria-hidden="true"></i></span>
+        <h2 id="pin-title">Area riservata</h2>
+      </div>
+      <label class="field">
+        <span>PIN per aggiungere e modificare i giochi</span>
+        <input id="pin-input" class="input input-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="40" />
+      </label>
+      <p id="pin-error" class="form-error" aria-live="polite"></p>
+      <div class="modal-actions">
+        <span></span>
+        <div class="modal-actions-right">
+          <button type="button" class="btn-ghost" data-close>Annulla</button>
+          <button type="submit" id="pin-submit" class="btn-primary">Entra</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== FINESTRA: SCHEDA GIOCO ===================== -->
+  <dialog id="game-dialog" class="modal" aria-labelledby="game-dialog-title">
+    <form id="game-form" class="modal-body" novalidate>
+      <div class="modal-head">
+        <span class="modal-icon"><i class="ti ti-cards" aria-hidden="true"></i></span>
+        <h2 id="game-dialog-title">Aggiungi gioco</h2>
+      </div>
+
+      <label class="field">
+        <span>Nome del gioco</span>
+        <input id="f-title" class="input" required maxlength="120" autocomplete="off" />
+      </label>
+
+      <div class="field">
+        <span>Sezione</span>
+        <div id="f-status" class="segmented" role="radiogroup" aria-label="Sezione"></div>
+      </div>
+
+      <div class="field-grid">
+        <label class="field">
+          <span>Giocatori <small>es. 2-4</small></span>
+          <input id="f-players" class="input" required maxlength="60" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Durata <small>es. 30-45</small></span>
+          <input id="f-duration" class="input" required maxlength="60" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>Età minima</span>
+          <input id="f-age" class="input" type="number" min="3" max="21" inputmode="numeric" required />
+        </label>
+      </div>
+
+      <div class="field">
+        <span>Difficoltà</span>
+        <div id="f-difficulty" class="segmented" role="radiogroup" aria-label="Difficoltà"></div>
+      </div>
+
+      <div class="field">
+        <span>Categorie <small>Per 2, Gruppi numerosi e Anche in solitario si calcolano da soli</small></span>
+        <div id="f-genres" class="filter-options" role="group" aria-label="Categorie"></div>
+      </div>
+
+      <label class="field">
+        <span>Descrizione</span>
+        <textarea id="f-description" class="input" rows="5" maxlength="2000"></textarea>
+      </label>
+
+      <p id="game-error" class="form-error" aria-live="polite"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="f-delete" class="btn-danger" hidden><i class="ti ti-trash" aria-hidden="true"></i><span>Elimina</span></button>
+        <div class="modal-actions-right">
+          <button type="button" class="btn-ghost" data-close>Annulla</button>
+          <button type="submit" id="f-save" class="btn-primary"><i class="ti ti-check" aria-hidden="true"></i><span>Salva</span></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Messaggi a comparsa -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

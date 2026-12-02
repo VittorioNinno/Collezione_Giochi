@@ -1,0 +1,2048 @@
+[
+ {
+  "id": "13-foglie",
+  "t": "13 Foglie",
+  "s": "c",
+  "pl": "3-6",
+  "dl": "20-30 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Un gioco di carte strategico in cui i giocatori cercano di essere i primi a \"far cadere\" tutte le foglie che hanno in mano. A ogni turno, si giocano carte ai lati di una fila comune, cercando di creare combinazioni e bloccare le mosse degli avversari."
+ },
+ {
+  "id": "5-minute-dungeon",
+  "t": "5-Minute Dungeon",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "5-30 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Cooperativo",
+   "Carte",
+   "Riflessi"
+  ],
+  "x": "Un gioco di carte cooperativo e caotico in tempo reale. I giocatori hanno solo cinque minuti per sconfiggere tutti i mostri di un dungeon e il suo boss finale. Non ci sono turni: tutti giocano le proprie carte contemporaneamente per abbinare i simboli richiesti dalle carte ostacolo e farsi strada verso la vittoria."
+ },
+ {
+  "id": "7-rosso",
+  "t": "7 Rosso",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "5-30 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte veloce e intelligente in cui l'obiettivo è semplice: essere il giocatore che sta vincendo alla fine del proprio turno. Il problema è che le regole per vincere cambiano continuamente! I giocatori devono giocare carte dalla propria mano per soddisfare la regola attuale o cambiarla a proprio vantaggio. Chi non riesce a essere in una posizione vincente, è fuori dal round."
+ },
+ {
+  "id": "7-wonders",
+  "t": "7 Wonders",
+  "s": "c",
+  "pl": "3-7",
+  "dl": "30 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di carte e sviluppo della civiltà in cui ogni giocatore è alla guida di una delle sette grandi città del mondo antico. Attraverso tre \"ere\", i giocatori scelgono carte per costruire la propria città, sviluppare la scienza, rafforzare l'esercito e completare la propria Meraviglia. L'interazione è costante, poiché le carte vengono passate di mano in mano a ogni turno."
+ },
+ {
+  "id": "7-wonders-architects",
+  "t": "7 Wonders: Architects",
+  "s": "c",
+  "pl": "2-7",
+  "dl": "25 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Famiglia",
+   "Carte"
+  ],
+  "x": "Una versione snella e accessibile del classico 7 Wonders. I giocatori competono per costruire la propria Meraviglia (fisicamente composta da pezzi che si assemblano) pescando carte da tre mazzi comuni. Le regole semplificate e il flusso di gioco rapido lo rendono un titolo perfetto per gruppi numerosi e famiglie, mantenendo il fascino della costruzione di civiltà."
+ },
+ {
+  "id": "7-wonders-duel",
+  "t": "7 Wonders: Duel",
+  "s": "c",
+  "pl": "2",
+  "dl": "30 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Una versione per due giocatori del celebre 7 Wonders, con meccaniche adattate per un'esperienza testa a testa più strategica e tesa. I giocatori competono per la supremazia militare, scientifica o civile, costruendo la propria civiltà attraverso tre ere e cercando di realizzare le proprie Meraviglie."
+ },
+ {
+  "id": "a-carnivore-did-it",
+  "t": "A Carnivore Did It!",
+  "s": "w",
+  "pl": "1-5",
+  "dl": "10-20 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Cooperativo",
+   "Deduzione"
+  ],
+  "x": "Un gioco cooperativo di pura deduzione logica senza dadi o elementi aleatori. I detective devono smascherare i colpevoli di un crimine analizzando le dichiarazioni incrociate di sette animali sospettati (es. \"Lo squalo dice la verità\", \"Un carnivoro è il colpevole\") e scoprendo chi sta mentendo e chi dice il vero. Attraverso 20 dossier e duemila casi a difficoltà crescente, il gioco mette alla prova il pensiero critico e l'eliminazione delle contraddizioni, sia in gruppo che in solitario."
+ },
+ {
+  "id": "abyss",
+  "t": "Abyss",
+  "s": "w",
+  "pl": "2-4",
+  "dl": "45 minuti",
+  "e": 14,
+  "f": "Facile/Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un affascinante gioco di strategia, draft e gestione della mano ambientato nelle profondità oceaniche. I giocatori competono per conquistare il trono del regno sottomarino reclutando Signori (ciascuno legato a una gilda come soldati, maghi, mercanti o politici), esplorando le profondità per raccogliere alleati e sbloccando il controllo di Luoghi chiave. La meccanica di offerta e acquisto costringe a valutare attentamente quando svelare nuove carte per non lasciare preziosi alleati agli avversari."
+ },
+ {
+  "id": "akropoli",
+  "t": "Akropoli",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "20-30 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un gioco di piazzamento tessere in cui i giocatori sono architetti che competono per costruire la città più prestigiosa dell'antica Grecia. I giocatori scelgono e posizionano tessere esagonali per creare distretti di case, mercati, templi, giardini e caserme, cercando di massimizzare i punti vittoria costruendo anche in verticale per creare un imponente acropoli."
+ },
+ {
+  "id": "alien-il-destino-della-nostromo",
+  "t": "Alien - Il Destino della Nostromo",
+  "s": "c",
+  "pl": "1-5",
+  "dl": "45-60 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Cooperativo",
+   "Avventura"
+  ],
+  "x": "Un gioco da tavolo cooperativo ispirato al celebre film del 1979. I giocatori vestono i panni dei membri dell'equipaggio della Nostromo (Ripley, Lambert, Parker, Brett o Dallas) e devono collaborare per muoversi sulla nave, raccogliere materiali e costruire oggetti per completare una serie di obiettivi iniziali. La sfida è resa tesa dalla presenza di uno Xenomorfo che dà la caccia ai protagonisti, abbassando il morale del gruppo a ogni incontro; una volta completati gli obiettivi di partenza, i giocatori devono affrontare una missione finale variabile per vincere la partita."
+ },
+ {
+  "id": "arcane-echoes",
+  "t": "Arcane Echoes",
+  "s": "s",
+  "pl": "2-4",
+  "dl": "20-30 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un \"filler\" strategico ambientato nella Grande Accademia Arcana, in cui maghi rivali (Fuoco, Acqua, Natura, Aria) competono per scrivere il grimorio più potente. I giocatori devono gestire la mano per posizionare carte in una sequenza numerica crescente (>= al valore in cima al proprio Grimorio), o effettuare un Rito del Sacrificio per manipolare la soglia. L'intero gioco si basa sulle risonanze magiche: l'Eco Arcano (carte di pari valore) attiva i poteri asimmetrici di fazione, il Legame Elementale (stesso colore degli avversari) fa pescare carte extra e l'Eco del Silenzio (valore 0) costringe tutti gli avversari a scartare. Il tempismo è cruciale per concatenare combo avanzate come la Sequenza Iniziatica (0-1-2) o la Sequenza Arcana."
+ },
+ {
+  "id": "ark-nova",
+  "t": "Ark Nova",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "90-150 minuti",
+  "e": 14,
+  "f": "Difficile",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco gestionale complesso in cui i giocatori progettano e costruiscono uno zoo moderno con un approccio scientifico. L'obiettivo è creare il parco zoologico di maggior successo, costruendo recinti, accogliendo animali e sostenendo progetti di conservazione in tutto il mondo per aumentare l'attrattiva e la reputazione scientifica della propria struttura."
+ },
+ {
+  "id": "ark-nova-il-santuario-degli-animali",
+  "t": "Ark Nova: Il Santuario degli Animali",
+  "s": "w",
+  "pl": "1-5",
+  "dl": "40-100 minuti",
+  "e": 12,
+  "f": "Medio",
+  "g": [
+   "Tessere"
+  ],
+  "x": "Esperienza autonoma (standalone) ideata da Mathias Wigge che riprende lo spirito di Ark Nova condensandolo in un puzzle strategico più snello e accessibile. I giocatori gestiscono un bioparco moderno attraverso la selezione rapida e il piazzamento di tessere esagonali animale sulla propria plancia, creando combinazioni di icone, completando progetti di conservazione e ottimizzando la disposizione degli spazi senza la complessità del mazzo di carte del capitolo originale."
+ },
+ {
+  "id": "arkendom-conquista",
+  "t": "Arkendom Conquista",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "60-150 minuti",
+  "e": 14,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Carte",
+   "Dadi"
+  ],
+  "x": "Un wargame e gioco di strategia competitivo tutto italiano, ambientato in un mondo fantasy originale ricco di storie. I giocatori prendono il controllo di un esercito (come le possenti Tribù Barbariche o i Principati Uniti dalle solide armature dello Starter Set) per guidarlo in battaglia, lottando per il predominio su territori e risorse attraverso una mappa interattiva. Combina l'uso tattico di carte (unità, eroi, ordini e abilità) e dadi, offrendo un'esperienza profonda ma adattabile nelle tempistiche rispetto ai classici giochi di miniature."
+ },
+ {
+  "id": "azul",
+  "t": "Azul",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "30-45 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un gioco di piazzamento tessere in cui i giocatori, nei panni di artisti della ceramica, decorano le pareti del Palazzo Reale di Evora. I giocatori scelgono tessere colorate da fornitori comuni per completare le righe sulle proprie plance e ottenere il maggior numero di punti."
+ },
+ {
+  "id": "azul-duel",
+  "t": "Azul Duel",
+  "s": "c",
+  "pl": "2",
+  "dl": "30-45 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Tessere"
+  ],
+  "x": "La versione per due giocatori del celebre Azul, con nuove meccaniche che offrono opzioni tattiche ancora più profonde. I giocatori si sfidano per decorare la volta del palazzo di Sintra, impilando le tessere in modo strategico per creare offerte che l'avversario non potrà rifiutare."
+ },
+ {
+  "id": "bag-of-chips-una-patatina-tira-l-altra",
+  "t": "Bag of Chips: Una Patatina Tira l’Altra",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "15-20 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Famiglia",
+   "Party game"
+  ],
+  "x": "Un gioco di scommesse e fortuna in cui i giocatori pescano \"patatine\" da un sacchetto per cercare di completare gli obiettivi sulle proprie carte. A ogni estrazione, i giocatori devono scartare le carte obiettivo che ritengono di non poter più completare. Bisogna essere bravi a valutare i rischi: essere troppo avidi potrebbe costare caro!"
+ },
+ {
+  "id": "bandida",
+  "t": "Bandida",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "15 minuti",
+  "e": 6,
+  "f": "Facile",
+  "g": [
+   "Cooperativo",
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Un gioco di carte cooperativo in cui i giocatori devono collaborare per impedire a una famigerata gangster di evadere. A ogni turno, i giocatori piazzano carte per chiudere i tunnel di fuga. Il gioco offre tre diverse modalità: catturare Bandida, aiutarla a fuggire, o addirittura farla incontrare con il suo innamorato, Bandido, utilizzando le carte di entrambi i giochi per una sfida ancora più avvincente."
+ },
+ {
+  "id": "bang-dynamite-box",
+  "t": "Bang!: Dynamite Box",
+  "s": "c",
+  "pl": "3-8",
+  "dl": "20-40 minuti",
+  "e": 8,
+  "f": "Medio",
+  "g": [
+   "Carte",
+   "Bluff",
+   "Party game"
+  ],
+  "x": "Un leggendario gioco di carte a tema spaghetti western basato su bluff e ruoli segreti. Ogni giocatore è uno Sceriffo, un Vice, un Fuorilegge o un Rinnegato, con un obiettivo diverso per vincere. La versione Dynamite Box raccoglie in un'unica confezione il gioco base e otto espansioni: Dodge City, Gold Rush, Armed & Dangerous, The Great Train Robbery, Wild West Show, The Valley of Shadows, High Noon e A Fistful of Cards, offrendo un'esperienza di gioco completa e definitiva."
+ },
+ {
+  "id": "bang-the-dice-game",
+  "t": "Bang!: The Dice Game",
+  "s": "c",
+  "pl": "3-8",
+  "dl": "15 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Dadi",
+   "Bluff",
+   "Party game"
+  ],
+  "x": "La versione a dadi, più rapida e caotica, del classico Bang!. I giocatori, sempre divisi in ruoli segreti, lanciano i dadi per sparare agli avversari, curarsi o subire l'assalto degli indiani. L'espansione Undead or Alive introduce una meccanica zombie per i giocatori eliminati e nuove sfide, mentre Old Saloon aggiunge diversi moduli con nuovi dadi e abilità per aumentare la varietà di ogni partita."
+ },
+ {
+  "id": "bang-the-duel",
+  "t": "Bang!: The Duel",
+  "s": "c",
+  "pl": "2-3 (con espansione)",
+  "dl": "30 minuti",
+  "e": 8,
+  "f": "Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "La versione di Bang! pensata appositamente per due giocatori. Ogni giocatore controlla una squadra di pistoleri, uno in prima linea e uno in retroguardia, e deve eliminare tutti i personaggi della squadra avversaria. L'espansione Renegades introduce una terza fazione, i Rinnegati, e nuove modalità di gioco, inclusa la possibilità di giocare in tre."
+ },
+ {
+  "id": "barrage",
+  "t": "Barrage",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "60-120 minuti",
+  "e": 14,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un gioco di strategia e piazzamento lavoratori estremamente teso e interattivo. I giocatori competono per costruire maestose dighe e centrali elettriche in un paesaggio alpino, gestendo risorse e, soprattutto, il flusso dell'acqua, che è la risorsa chiave contesa da tutti. La pianificazione attenta e il tempismo sono fondamentali per produrre energia e vincere."
+ },
+ {
+  "id": "black-rose-wars-duel-kami",
+  "t": "Black Rose Wars Duel: Kami",
+  "s": "c",
+  "pl": "1-2",
+  "dl": "45-60 minuti",
+  "e": 14,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di duelli magici tattici, nuovo capitolo della saga di Black Rose Wars, ambientato nella Loggia del Sole tra le montagne sacre del Giappone del periodo Edo. Ogni giocatore guida un mago che, gestendo la propria mano e potenziando il proprio mazzo, lancia incantesimi ed evoca il potere dei Kami per avere la meglio sull'avversario e conquistare il potere della Loggia. Il Mononoke, un Avatar controllato dal gioco, permette di giocare anche in solitario, e i materiali della scatola si possono usare anche nelle partite a Black Rose Wars."
+ },
+ {
+  "id": "bone-wars",
+  "t": "Bone Wars",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "90 minuti",
+  "e": 12,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un gioco strategico ambientato durante la \"Guerra delle Ossa\" del XIX secolo. I giocatori interpretano paleontologi rivali che competono per scoprire nuove specie di dinosauri, pubblicare articoli scientifici e ottenere riconoscimenti. Bisogna gestire la propria squadra sul campo per portare alla luce i fossili e il proprio paleontologo per guadagnare prestigio nel mondo accademico."
+ },
+ {
+  "id": "brass-birmingham",
+  "t": "Brass: Birmingham",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "60-120 minuti",
+  "e": 14,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un profondo gioco di strategia economica ambientato durante la Rivoluzione Industriale inglese (1770-1870). I giocatori vestono i panni di imprenditori a Birmingham e dintorni, competendo per espandere il proprio impero costruendo canali e ferrovie, gestendo risorse come carbone, ferro e birra, e sviluppando varie industrie tra cui cotonifici, miniere e manifatture per massimizzare il proprio prestigio e ricchezza."
+ },
+ {
+  "id": "camel-up",
+  "t": "Camel Up",
+  "s": "c",
+  "pl": "2-8",
+  "dl": "30-45 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Famiglia",
+   "Party game"
+  ],
+  "x": "Un gioco di corse e scommesse in cui i giocatori puntano su una folle gara di cammelli nel deserto. I cammelli possono salire in groppa ad altri cammelli ed essere trasportati verso il traguardo, rendendo ogni corsa imprevedibile. I giocatori devono piazzare le loro scommesse al momento giusto per guadagnare più soldi degli altri e vincere la partita."
+ },
+ {
+  "id": "cangaceiros",
+  "t": "Cangaceiros",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "60-90 minuti",
+  "e": 13,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di strategia e gestione della mano ambientato nel Brasile di fine '800 e inizio '900, dove i giocatori guidano bande di banditi (i Cangaceiros) in lotta contro l'oppressione del governo e le forze speciali della polizia. Attraverso una meccanica di pianificazione delle azioni tramite carte, ogni capo banda deve accumulare risorse, addestrare i propri uomini, assaltare convogli e difendere il proprio territorio, cercando al contempo di accumulare abbastanza fama per assicurarsi un posto nella leggenda o una via di fuga onorevole prima che la pressione delle autorità diventi insostenibile."
+ },
+ {
+  "id": "carcassonne-big-box-edition",
+  "t": "Carcassonne: Big Box Edition",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "35+ minuti",
+  "e": 7,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un classico gioco di piazzamento tessere in cui i giocatori costruiscono un paesaggio medievale, posizionando tessere che rappresentano città, strade, campi e monasteri. La Big Box include il gioco base e 11 espansioni, che aggiungono nuove regole e possibilità strategiche, garantendo una rigiocabilità quasi infinita."
+ },
+ {
+  "id": "cascadia",
+  "t": "Cascadia",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "30-45 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un acclamato gioco di piazzamento tessere e draft di segnalini, vincitore del prestigioso premio Spiel des Jahres. I giocatori creano un ecosistema variegato nel Nord-ovest del Pacifico, cercando di formare ampi territori e di popolare il paesaggio con la fauna selvatica. Le diverse condizioni di punteggio per ogni specie animale, che cambiano a ogni partita, garantiscono una grande rigiocabilità."
+ },
+ {
+  "id": "catan",
+  "t": "Catan",
+  "s": "c",
+  "pl": "3-6 (con espansioni)",
+  "dl": "120-180 minuti (variabile con le espansioni)",
+  "e": 12,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Famiglia"
+  ],
+  "x": "Un classico gioco di strategia in cui i giocatori raccolgono risorse per costruire insediamenti, città e strade. L'espansione Città e Cavalieri aggiunge una notevole profondità strategica, introducendo i cavalieri per difendere l'isola dai barbari, le mura per aumentare la mano di carte e lo sviluppo delle città per ottenere merci e carte progresso. L'espansione Marinai arricchisce ulteriormente il gioco con navi per esplorare un arcipelago di isole. L'espansione Esploratori e Corsari apre le porte all'esplorazione marittima, permettendo ai giocatori di salpare con le proprie flotte per scoprire territori inesplorati, fondare nuove colonie e completare missioni interagendo con navi corsare e mercanti di spezie. L'espansione Mercanti e Barbari aggiunge invece nuovi scenari tematici e varianti opzionali, introducendo meccaniche come la pesca, il commercio tramite carovane e la difesa delle coste dall'invasione dei barbari per restaurare l'antico castello del Consiglio. Le varie estensioni 5-6 giocatori permettono di allargare la sfida a un gruppo più numeroso."
+ },
+ {
+  "id": "challengers",
+  "t": "Challengers!",
+  "s": "c",
+  "pl": "1-16 (con espansioni)",
+  "dl": "45 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Un avvincente gioco di gestione del mazzo (deck management) che simula un torneo di rubabandiera. I giocatori costruiscono la propria squadra scegliendo tra numerosi personaggi stravaganti (alieni, mostri marini, ecc.) e si sfidano in duelli automatici 1 contro 1. La particolarità è la modalità torneo: fino a 4 duelli avvengono contemporaneamente, e i giocatori cambiano avversario a ogni round. La versione standalone Beach Cup arricchisce l'esperienza introducendo nuove fazioni, l'espansione \"Allenatori\" (che conferisce abilità uniche e asimmetriche a ogni giocatore) e, unita al gioco base, permette di organizzare giganteschi tornei fino a 16 giocatori."
+ },
+ {
+  "id": "citadels",
+  "t": "Citadels",
+  "s": "c",
+  "pl": "2-8",
+  "dl": "30-60 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Carte",
+   "Bluff"
+  ],
+  "x": "Un gioco di carte, bluff e intrighi. A ogni round, i giocatori scelgono segretamente un personaggio (come l'Assassino, il Ladro, il Mago o l'Architetto) per sfruttarne l'abilità speciale, accumulare oro e costruire distretti per la propria città. L'obiettivo è costruire la città più prestigiosa e totalizzare il maggior numero di punti."
+ },
+ {
+  "id": "clank",
+  "t": "Clank!",
+  "s": "w",
+  "pl": "2-4",
+  "dl": "30-60 minuti",
+  "e": 12,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte",
+   "Avventura"
+  ],
+  "x": "Un avvincente gioco di deck-building e avventura in cui i giocatori vestono i panni di ladri intenti a penetrare nella tana sotterranea di un drago per trafugare preziosi manufatti. Più ci si spinge in profondità nella mappa, maggiori saranno i tesori, ma ogni imprudenza genera rumore (\"Clank!\") aumentando la frequenza e la letalità degli attacchi del drago. Vince chi riesce a risalire in superficie con il bottino più ricco prima di soccombere."
+ },
+ {
+  "id": "cluedo",
+  "t": "Cluedo",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "45-60 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Deduzione",
+   "Famiglia"
+  ],
+  "x": "Il celebre gioco di investigazione in cui i giocatori devono risolvere un mistero: chi ha ucciso il Dottor Black, con quale arma e in quale stanza? Muovendosi sulla plancia che rappresenta una lussuosa villa, i giocatori raccolgono indizi, formulano ipotesi e cercano di scoprire la verità prima degli altri, usando la logica e l'astuzia."
+ },
+ {
+  "id": "coco-rido",
+  "t": "Coco Rido",
+  "s": "c",
+  "pl": "3-10+",
+  "dl": "10-30 minuti",
+  "e": 18,
+  "f": "Molto facile",
+  "g": [
+   "Party game",
+   "Carte"
+  ],
+  "x": "Un party game per adulti in cui i giocatori devono completare delle frasi con le carte risposta più divertenti, assurde e politicamente scorrette che hanno in mano. Il \"Question Master\" di turno legge una carta domanda e gli altri giocatori scelgono una carta risposta dal proprio mazzo. Il Question Master sceglie la combinazione più divertente e assegna un punto al giocatore che l'ha proposta."
+ },
+ {
+  "id": "codice-fantasma",
+  "t": "Codice Fantasma",
+  "s": "c",
+  "pl": "2-8",
+  "dl": "20 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Riflessi",
+   "Famiglia"
+  ],
+  "x": "Un frenetico gioco di colpo d'occhio e riflessi pronti. I giocatori devono essere i più veloci ad afferrare l'oggetto di legno corretto dal centro del tavolo, basandosi sulla carta rivelata. La sfida sta nel capire quale oggetto prendere: quello che corrisponde esattamente per forma e colore, oppure l'unico che non ha nulla in comune con la carta."
+ },
+ {
+  "id": "concept",
+  "t": "Concept",
+  "s": "c",
+  "pl": "4-12",
+  "dl": "40 minuti",
+  "e": 10,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Deduzione"
+  ],
+  "x": "Un party game creativo e di deduzione in cui i giocatori devono far indovinare parole e frasi agli altri senza parlare, ma solo posizionando delle pedine su una plancia piena di icone universali. Un gioco che stimola l'immaginazione e il pensiero laterale."
+ },
+ {
+  "id": "concordia",
+  "t": "Concordia",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "90-100 minuti",
+  "e": 12,
+  "f": "Difficile",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di strategia e sviluppo economico ambientato nell'Impero Romano. I giocatori guidano una dinastia romana, espandendo la propria influenza attraverso il commercio, la costruzione e la colonizzazione. Utilizzando un'elegante meccanica di \"deck-building\" e gestione della mano, i giocatori scelgono quali azioni compiere per accumulare ricchezza e ottenere il favore degli dei, che determinerà la vittoria finale."
+ },
+ {
+  "id": "crime-zoom-l-ultima-carta",
+  "t": "Crime Zoom: L’ultima Carta",
+  "s": "c",
+  "pl": "1-6",
+  "dl": "60 minuti",
+  "e": 14,
+  "f": "Facile",
+  "g": [
+   "Cooperativo",
+   "Investigativo",
+   "Carte"
+  ],
+  "x": "Un gioco investigativo cooperativo in cui i giocatori devono risolvere un caso di omicidio a Brooklyn nel 1980. Il gioco è composto da un mazzo di carte che rappresenta la scena del crimine e le varie piste da seguire. I giocatori devono esaminare gli indizi, discutere le proprie teorie e rispondere a una serie di domande per risolvere il caso."
+ },
+ {
+  "id": "crossing-heroes",
+  "t": "Crossing Heroes",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "30 minuti",
+  "e": 10,
+  "f": "Facile",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte e draft tattico a tema mitologia greca. I giocatori impersonano celebri eroi e devono costruire una griglia 3x3 attorno alla propria carta personaggio posizionando carte Prova (come Ciclopi, Sirene o mari in tempesta). Per completare le sfide e ottenere punti, è necessario circondare la griglia con carte Abilità (Forza, Astuzia, Resistenza) che ne soddisfino i requisiti. Con un draft in cui tutte le scelte sono visibili e zero possibilità di bluff, il gioco si sviluppa in 8 rapidi round dove la pianificazione tattica e la capacità di adattamento sono fondamentali per la gloria."
+ },
+ {
+  "id": "cyclades-edizione-leggendaria",
+  "t": "Cyclades - Edizione Leggendaria",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "60-90 minuti",
+  "e": 13,
+  "f": "Medio",
+  "g": [
+   "Strategico"
+  ],
+  "x": "La nuova edizione del celebre gioco di controllo territorio e aste ambientato nell'antica Grecia. I giocatori guidano le loro fazioni alla conquista delle Cicladi, offrendo denaro per ottenere il favore delle divinità (Zeus, Poseidone, Ares, Atena, Apollo ed Era). Questa versione introduce una mappa modulare, nuove creature ed eroi, e un sistema di aste reso più fluido e dinamico. L'obiettivo è costruire due Metropoli per vincere la partita."
+ },
+ {
+  "id": "decrypto",
+  "t": "Decrypto",
+  "s": "c",
+  "pl": "3-8",
+  "dl": "15-45 minuti",
+  "e": 12,
+  "f": "Medio",
+  "g": [
+   "Party game",
+   "Deduzione",
+   "Parole"
+  ],
+  "x": "Un party game di deduzione a squadre in cui l'obiettivo è trasmettere codici segreti ai propri compagni senza che gli avversari li intercettino. Bisogna dare indizi abbastanza chiari per la propria squadra, ma abbastanza vaghi da confondere gli avversari. Un equilibrio sottile che rende ogni partita tesa e divertente."
+ },
+ {
+  "id": "dice-forge",
+  "t": "Dice Forge",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "40 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Dadi",
+   "Famiglia"
+  ],
+  "x": "Un gioco di \"dice crafting\" in cui i giocatori personalizzano i propri dadi durante la partita. Sostituendo le facce dei dadi con altre più potenti acquistate al tempio, migliorano le risorse ottenute a ogni lancio per guadagnare oro, frammenti solari/lunari e punti gloria, affrontando prove eroiche contro creature mitologiche. L'espansione Rebellion arricchisce l'esperienza base introducendo due nuovi moduli opzionali e indipendenti: \"Il Labirinto della Dea\" e \"La Rivolta dei Titani\", che aggiungono nuove facce per i dadi, nuove carte impresa e meccaniche inedite (come la possibilità di giurare fedeltà ai Titani o muoversi in un labirinto per ottenere potenti alleati) offrendo strategie ancora più profonde e variegate."
+ },
+ {
+  "id": "dobble-waterproof",
+  "t": "Dobble: Waterproof",
+  "s": "c",
+  "pl": "2-8",
+  "dl": "15 minuti",
+  "e": 6,
+  "f": "Molto facile",
+  "g": [
+   "Riflessi",
+   "Carte"
+  ],
+  "x": "La versione impermeabile del celebre gioco Dobble. I giocatori devono essere i più veloci a trovare l'unico simbolo in comune tra due carte. Questa versione, con carte plastificate e una comoda retina per il trasporto, è perfetta per giocare in spiaggia, in piscina o ovunque ci sia acqua!"
+ },
+ {
+  "id": "dominion",
+  "t": "Dominion",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "30 minuti",
+  "e": 13,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Il gioco capostipite che ha inventato la meccanica del \"deck-building\", in cui i giocatori costruiscono il proprio mazzo acquistando carte da una riserva comune per accumulare Punti Vittoria. L'espansione Seaside arricchisce il gioco con un tema marittimo e introduce le carte \"Durata\", che estendono i loro effetti tattici al turno successivo; l'espansione Intrigo (Seconda Edizione) aggiunge invece carte che offrono scelte multiple al giocatore e aumentano l'interazione e il conflitto tra i regni."
+ },
+ {
+  "id": "dominus-grimorii-magia-ex-libris",
+  "t": "Dominus Grimorii: Magia Ex Libris",
+  "s": "s",
+  "pl": "2-4",
+  "dl": "30-45 minuti",
+  "e": 12,
+  "f": "Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte competitivo e strategico in cui i giocatori costruiscono un Grimorio magico strutturato a pila verticale. A ogni turno, si deve posizionare una carta in cima al proprio Grimorio rispettando un vincolo di soglia numerica crescente, oppure sacrificare carte dalla mano per abbassare la soglia o attivare effetti. Ogni scuola elementale (Fuoco, Acqua, Natura, Aria) ha uno stile asimmetrico basato su simboli magici come Ruptura o Celeritas. L'obiettivo è gestire strategicamente il mana e la mano di carte per realizzare la sequenza arcana perfetta, culminando con l'evocazione della potente Magia Unica, un incantesimo supremo che ignora le regole e garantisce un vantaggio decisivo nel calcolo del punteggio finale."
+ },
+ {
+  "id": "dos",
+  "t": "Dos",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "30 minuti",
+  "e": 7,
+  "f": "Molto facile",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Il seguito del celebre Uno, in cui lo scopo è sempre quello di scartare per primo tutte le proprie carte. In questa versione, i giocatori possono abbinare le carte per numero e, se lo fanno, anche per colore, potendo così scartare più carte. Quando un giocatore rimane con solo due carte in mano, deve gridare \"Dos!\"."
+ },
+ {
+  "id": "duello-per-cardia",
+  "t": "Duello per Cardia",
+  "s": "c",
+  "pl": "2",
+  "dl": "15 minuti",
+  "e": 9,
+  "f": "Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte tattico per due giocatori ambientato nella città magica di Cardia. Entrambi i giocatori usano mazzi identici di 16 carte numerate da 1 a 16 e, a ogni scontro, giocano una carta a testa: vince la carta con il valore di influenza più alto, ma è quella più bassa ad attivare la propria abilità speciale, che può modificare i valori, far scartare carte all'avversario o persino cambiare l'esito degli scontri precedenti. Vince chi ottiene per primo cinque Sigilli o attiva un'abilità di vittoria."
+ },
+ {
+  "id": "dune-imperium",
+  "t": "Dune: Imperium",
+  "s": "w",
+  "pl": "1-4",
+  "dl": "60-120 minuti",
+  "e": 14,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un acclamato gioco di strategia che combina deck-building e piazzamento lavoratori nell'universo fantascientifico di Arrakis. I giocatori guidano le Grandi Casate rivali per ottenere il monopolio della spezia, bilanciando l'influenza politica presso le quattro fazioni dell'Imperium, la gestione delle risorse e lo scontro militare sul campo di battaglia. L'integrazione dell'espansione (L'Ascesa di Ix / Immortality) arricchisce l'esperienza introducendo nuove tecnologie, dreadnought spaziali, innesti genetici e ulteriori leader asimmetrici."
+ },
+ {
+  "id": "dungeon-legends",
+  "t": "Dungeon Legends",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "60-90 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Cooperativo",
+   "Carte",
+   "Avventura"
+  ],
+  "x": "Un gioco di carte cooperativo con elementi di deck-building e meccaniche \"tower defense\", ambientato nell'universo incantato delle Cronache di Avel. I giocatori impersonano eroici avventurieri che esplorano i sotterranei del castello per affrontare i mostri che minacciano il regno. La partita si sviluppa attraverso una campagna a scenari (capitoli), ciascuno con regole e obiettivi unici. La squadra dovrà collaborare strategicamente per sconfiggere le creature prima che raggiungano la superficie, potenziando man mano il proprio mazzo con nuove abilità ed equipaggiamenti."
+ },
+ {
+  "id": "dungeons-dragons",
+  "t": "Dungeons & Dragons",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "60-240+ minuti (variabile per sessione)",
+  "e": 12,
+  "f": "Medio/Difficile",
+  "g": [
+   "Gioco di ruolo",
+   "Avventura"
+  ],
+  "x": "Il gioco di ruolo fantasy più famoso del mondo, in cui i giocatori creano eroi personalizzati e intraprendono avventure epiche guidati dal Dungeon Master, che narra la storia e controlla l'ambiente. La collezione include i tre pilastri fondamentali per il gioco avanzato: il Manuale del Giocatore, che contiene tutte le regole per la creazione dei personaggi, l'equipaggiamento e gli incantesimi, il Manuale dei Mostri, ricco di creature e minacce per popolare le avventure, e la Guida del Dungeon Master, essenziale per tessere trame, gestire il mondo di gioco e assegnare tesori leggendari. A questi si affianca il Set Introduttivo Eroi delle Terre di Confine, una scatola ideale per i neofiti che offre un'avventura pronta per essere giocata, personaggi pregenerati e regole semplificate per iniziare subito a esplorare i dungeon."
+ },
+ {
+  "id": "echoes-of-time",
+  "t": "Echoes of Time",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "30-60 minuti",
+  "e": 12,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di carte strategico di Simone Luciani e Roberto Pellei, ambientato in un mondo fantasy diviso in quattro fazioni legate agli elementi: gli abissi dell'oceano, i cieli notturni, le foreste collinari e i tunnel sotterranei. I giocatori costruiscono il proprio tableau reclutando personaggi delle varie fazioni e pagano ogni carta scartando altre carte dalla mano. Ogni carta giocata ha bisogno di alcuni turni prima di attivarsi, ma il tempo si può manipolare a proprio vantaggio: vince chi gestisce meglio il ritmo delle attivazioni e conquista le fonti di potere."
+ },
+ {
+  "id": "el-grande",
+  "t": "El Grande",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "60-120 minuti",
+  "e": 12,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Il padre dei giochi di controllo territorio (maggioranze) ambientato nella Spagna medievale. I giocatori, nei panni di Grandi di Spagna, competono per il dominio delle regioni piazzando i propri caballeros. Il gioco utilizza carte potere per determinare l'ordine di turno e il reclutamento, e carte azione per modificare gli equilibri in campo. Elemento distintivo è il Castillo, una torre dove nascondere truppe per un conteggio a sorpresa."
+ },
+ {
+  "id": "everdell-collector-s-edition",
+  "t": "Everdell: Collector’s Edition",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "40-80 minuti",
+  "e": 13,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di piazzamento lavoratori e gestione risorse ambientato in un'incantevole foresta. I giocatori guidano una comunità di animali per costruire una città prospera, raccogliendo risorse, giocando carte e sfruttando le sinergie tra di esse nel corso delle quattro stagioni. La Collector's Edition include materiali di alta qualità, componenti esclusivi e carte aggiuntive per un'esperienza ancora più ricca e immersiva."
+ },
+ {
+  "id": "evergreen",
+  "t": "Evergreen",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "45 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un raffinato gioco di strategia e puzzle naturale in cui l'obiettivo è creare il pianeta più verde e lussureggiante. I giocatori scelgono carte Bioma per determinare in quali zone piantare semi e far crescere alberi (da piccoli a grandi), cercando di posizionarli in modo che ricevano la luce del sole senza farsi ombra a vicenda. Bisogna inoltre cercare di collegare gli alberi per formare la foresta più vasta possibile, mentre le carte non scelte influenzeranno la fertilità dei biomi per il punteggio finale."
+ },
+ {
+  "id": "exploding-kittens-party-pack",
+  "t": "Exploding Kittens: Party Pack",
+  "s": "c",
+  "pl": "2-10",
+  "dl": "15 minuti",
+  "e": 7,
+  "f": "Molto facile",
+  "g": [
+   "Party game",
+   "Carte"
+  ],
+  "x": "Una versione \"potenziata\" del classico Exploding Kittens, pensata per gruppi numerosi. I giocatori pescano carte a turno, cercando di evitare la temuta carta \"Exploding Kitten\" che li eliminerebbe dal gioco. Il mazzo contiene una serie di carte azione che permettono di difendersi, di passare il turno, di sbirciare le carte successive o di costringere gli altri a pescare."
+ },
+ {
+  "id": "faraway",
+  "t": "Faraway",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "25 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un originale gioco di carte e set collection in cui i giocatori esplorano il misterioso continente di Alula. Durante la partita si gioca una fila di otto carte, ma la vera sfida sta nel punteggio: le carte vengono infatti valutate in ordine inverso, dall'ultima alla prima. È necessario quindi pianificare con astuzia, giocando carte che soddisfino le condizioni di quelle che verranno giocate in futuro."
+ },
+ {
+  "id": "firesiege",
+  "t": "Firesiege",
+  "s": "a",
+  "pl": "1-4",
+  "dl": "60-90 minuti",
+  "e": 14,
+  "f": "Medio/Difficile",
+  "g": [
+   "Cooperativo"
+  ],
+  "x": "Un gioco da tavolo cooperativo in stile \"tower defense\" a informazione nascosta o limitata. I giocatori devono difendere la cittadella di Morkh dall'assedio dei temibili Skreel, creature insettoidi. I giocatori non possono comunicare esplicitamente cosa hanno sulle loro tessere difensive coperte, rendendo fondamentale l'intesa e la coordinazione per giocare le azioni di potenziamento giuste e resistere alle orde completando gli obiettivi."
+ },
+ {
+  "id": "flip-7",
+  "t": "Flip 7",
+  "s": "c",
+  "pl": "3-18",
+  "dl": "15-20 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Carte",
+   "Party game"
+  ],
+  "x": "Un gioco di carte frenetico e basato sulla fortuna (meccanica \"push your luck\") in cui l'obiettivo è accumulare il maggior numero di punti possibile senza sballare. I giocatori pescano le carte una alla volta dal mazzo comune: si può continuare a pescare finché si vuole, ma se si pesca una carta con lo stesso numero di una già scoperta davanti a sé, il turno termina immediatamente e si perdono tutti i punti accumulati in quel round. La presenza di carte speciali aggiunge colpi di scena con i modificatori di punteggio (fino a raddoppiare i punti) e le carte azione, che permettono di costringere un avversario a fermarsi, obbligarlo a pescare tre carte o salvarsi da un doppione con la Seconda Possibilità."
+ },
+ {
+  "id": "galaxy-trucker",
+  "t": "Galaxy Trucker",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "30 minuti",
+  "e": 8,
+  "f": "Medio",
+  "g": [
+   "Tessere",
+   "Riflessi"
+  ],
+  "x": "Un gioco caotico diviso in due fasi: costruzione in tempo reale e sopravvivenza spaziale. I giocatori assemblano freneticamente la propria astronave pescando tessere (tubi, motori, cannoni) da una pila comune. Successivamente, affrontano un viaggio pieno di insidie come meteoriti, pirati e zone di combattimento, cercando di arrivare a destinazione con il carico intatto e la nave (possibilmente) intera."
+ },
+ {
+  "id": "galileo-s-truth",
+  "t": "Galileo's Truth",
+  "s": "a",
+  "pl": "1-4",
+  "dl": "120 minuti",
+  "e": 14,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un profondo \"eurogame\" competitivo (creato da Virginio Gigli e Flaminia Brasini) ambientato agli albori della scienza moderna nel 1610. Attraverso meccaniche di piazzamento lavoratori, deck-building e gestione risorse, i giocatori interpretano studiosi impegnati a osservare il cielo, inventare nuovi strumenti e scrivere trattati. Dovranno bilanciare la ricerca della verità scientifica (scegliendo tra i principi Tolemaici e Copernicani) con la necessità di sfuggire ai sospetti della temibile Inquisizione."
+ },
+ {
+  "id": "gloomhaven-jaws-of-the-lion",
+  "t": "Gloomhaven - Jaws of the Lion",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "30-120 minuti",
+  "e": 14,
+  "f": "Medio/Difficile",
+  "g": [
+   "Cooperativo",
+   "Avventura"
+  ],
+  "x": "Un gioco cooperativo di combattimento tattico in un mondo fantasy unico. I giocatori interpretano mercenari incalliti (le \"Mascelle del Leone\") che combattono attraverso una campagna piena di scelte, sfide e colpi di scena. Funziona come prequel autonomo del gioco originale Gloomhaven, con un tutorial integrato che facilita l'apprendimento delle meccaniche senza sacrificare la profondità strategica."
+ },
+ {
+  "id": "great-western-trail",
+  "t": "Great Western Trail",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "75-150 minuti",
+  "e": 12,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un complesso gioco gestionale ambientato nel Far West. I giocatori sono allevatori che devono guidare le loro mandrie dal Texas a Kansas City, per poi spedirle in treno in tutta la nazione. Lungo il percorso, dovranno costruire edifici, assumere personale specializzato e acquistare bestiame di pregio per massimizzare i profitti e i punti vittoria."
+ },
+ {
+  "id": "hanabi",
+  "t": "Hanabi",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "25 minuti",
+  "e": 8,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Carte",
+   "Deduzione"
+  ],
+  "x": "Un gioco di carte cooperativo unico in cui i giocatori collaborano per creare uno spettacolo pirotecnico perfetto, giocando carte in ordine numerico per ogni colore. La particolarità è che ogni giocatore tiene le proprie carte girate, vedendo solo quelle dei compagni. A turno, si possono dare indizi limitati, giocare una carta \"alla cieca\" o scartarne una per recuperare un indizio."
+ },
+ {
+  "id": "harmonies",
+  "t": "Harmonies",
+  "s": "w",
+  "pl": "1-4",
+  "dl": "30-45 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un poetico ed elegante gioco di piazzamento e costruzione di pattern tridimensionali. I giocatori prelevano cilindri in legno colorato da una riserva comune per modellare paesaggi naturali (montagne, corsi d'acqua, boschi ed edifici), sviluppandosi sia in ampiezza sia in elevazione. L'obiettivo è ricreare gli habitat specifici richiesti dalle carte animale per attirare la fauna e massimizzare i punti vittoria."
+ },
+ {
+  "id": "haunted-lands",
+  "t": "Haunted Lands",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "45-60 minuti",
+  "e": 14,
+  "f": "Medio",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un gioco strategico competitivo in cui i giocatori sono Percettori, gli unici in grado di comunicare con gli spettri che infestano le terre attorno alla città di Kalena. Esplorando nuovi territori, raccolgono risorse e costruiscono strutture per far crescere la comunità, cercando al tempo stesso di allontanare gli spettri. Le azioni si attivano tramite dischi da usare nell'ordine che si preferisce, e vince chi ha accumulato più Valore a fine partita. L'espansione Akron arricchisce l'esperienza introducendo una nuova temibile fazione e meccaniche inedite legate a poteri ancestrali, espandendo le possibilità strategiche e la varietà delle sfide sul tabellone."
+ },
+ {
+  "id": "heat",
+  "t": "Heat",
+  "s": "c",
+  "pl": "1-6",
+  "dl": "60 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Un acclamato gioco di corse automobilistiche ambientato negli anni '60. I giocatori gestiscono la propria mano di carte per controllare la velocità della propria auto, spingendo il motore al limite per guadagnare terreno ma accumulando carte \"Calore\" che intasano il mazzo. È una sfida tattica di gestione del rischio per tagliare il traguardo per primi."
+ },
+ {
+  "id": "hero-quest",
+  "t": "Hero Quest",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "90 minuti",
+  "e": 14,
+  "f": "Medio",
+  "g": [
+   "Avventura",
+   "Dadi"
+  ],
+  "x": "Un leggendario gioco d'avventura semi-cooperativo in cui un giocatore assume il ruolo di Zargon, il Game Master, e controlla i mostri, mentre gli altri interpretano quattro mitici eroi (Barbaro, Nano, Elfa, Mago) che esplorano dungeon, combattono nemici e cercano tesori per completare pericolose imprese."
+ },
+ {
+  "id": "hive",
+  "t": "Hive",
+  "s": "c",
+  "pl": "2",
+  "dl": "20 minuti",
+  "e": 9,
+  "f": "Medio",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un brillante gioco di strategia astratta per due giocatori, spesso descritto come gli scacchi ma senza tabellone. I giocatori posizionano e muovono le loro tessere esagonali, che rappresentano diversi insetti con abilità di movimento uniche. L'obiettivo è intrappolare e circondare completamente l'Ape Regina avversaria. L'espansione Coccinella aggiunge una nuova tessera che può muoversi sopra le altre, offrendo ulteriori opzioni strategiche."
+ },
+ {
+  "id": "i-cattivissimi-7",
+  "t": "I Cattivissimi 7",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "15-25 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Carte",
+   "Riflessi"
+  ],
+  "x": "Un gioco di carte frenetico in cui i giocatori devono contare da 1 a 7, ma con delle regole speciali a seconda della carta che viene girata. Bisogna essere veloci e attenti per non sbagliare e prendere tutte le carte scartate. Il primo che finisce il proprio mazzo vince."
+ },
+ {
+  "id": "imagine",
+  "t": "Imagine",
+  "s": "c",
+  "pl": "3-8",
+  "dl": "15-30 minuti",
+  "e": 12,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Deduzione"
+  ],
+  "x": "Un party game creativo e di deduzione in cui i giocatori devono far indovinare agli altri centinaia di enigmi. Per farlo, utilizzano un set di carte trasparenti con vari simboli, che possono essere sovrapposte, combinate e animate per creare indizi visivi unici."
+ },
+ {
+  "id": "intrighi-a-corte",
+  "t": "Intrighi a Corte",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "30 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte",
+   "Bluff"
+  ],
+  "x": "Un gioco di carte di influenza e bluff alla corte della Regina. A ogni turno si pescano tre carte e si piazzano tutte: una al tavolo della Regina, per far salire o scendere la stima di una famiglia nobile, una nel proprio dominio e una nel dominio di un avversario. Alcuni personaggi hanno poteri speciali, come le spie giocate coperte o gli assassini che eliminano una carta. A fine partita i membri delle famiglie stimate fanno guadagnare punti, quelli delle famiglie cadute in disgrazia li fanno perdere."
+ },
+ {
+  "id": "jaipur",
+  "t": "Jaipur",
+  "s": "c",
+  "pl": "2",
+  "dl": "30 minuti",
+  "e": 12,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte strategico e veloce per due giocatori. I partecipanti vestono i panni di mercanti a Jaipur, capitale del Rajasthan, con l'obiettivo di diventare il fornitore personale del Maharaja. Accumulando e scambiando merci (spezie, tessuti, argento, oro, diamanti) e gestendo una mandria di cammelli, i giocatori devono vendere i loro beni al mercato per ottenere le rupie. La tempistica è cruciale: vendere prima garantisce gettoni di valore più alto, ma vendere set più numerosi offre bonus significativi. Vince chi conquista due \"Sigilli di Eccellenza\" risultando il più ricco alla fine del round."
+ },
+ {
+  "id": "jenga",
+  "t": "Jenga",
+  "s": "c",
+  "pl": "1+",
+  "dl": "20 minuti",
+  "e": 6,
+  "f": "Facile",
+  "g": [
+   "Riflessi",
+   "Famiglia"
+  ],
+  "x": "Un gioco di abilità fisica e mentale in cui i giocatori, a turno, devono sfilare un blocco di legno dalla base di una torre e riposizionarlo sulla cima, senza farla crollare. La tensione aumenta man mano che la torre diventa più alta e instabile."
+ },
+ {
+  "id": "jumanji",
+  "t": "Jumanji",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "45 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Cooperativo",
+   "Famiglia",
+   "Dadi"
+  ],
+  "x": "Un gioco da tavolo cooperativo ispirato al celebre film, in cui i giocatori devono avventurarsi in una giungla misteriosa, superando ostacoli e risolvendo enigmi. L'obiettivo è raggiungere il centro del tabellone e gridare \"Jumanji!\" prima che la giungla prenda il sopravvento."
+ },
+ {
+  "id": "jungle-speed",
+  "t": "Jungle Speed",
+  "s": "c",
+  "pl": "2-10",
+  "dl": "15 minuti",
+  "e": 7,
+  "f": "Molto facile",
+  "g": [
+   "Riflessi",
+   "Carte"
+  ],
+  "x": "Un gioco di abilità e velocità in cui i giocatori girano a turno le proprie carte. Quando due giocatori rivelano carte con simboli identici, devono afferrare il totem di legno al centro del tavolo il più velocemente possibile. Il più lento si prende le carte scartate dell'avversario. L'obiettivo è essere il primo a rimanere senza carte."
+ },
+ {
+  "id": "just-one",
+  "t": "Just One",
+  "s": "c",
+  "pl": "3-7",
+  "dl": "20 minuti",
+  "e": 8,
+  "f": "Molto facile",
+  "g": [
+   "Party game",
+   "Cooperativo",
+   "Parole"
+  ],
+  "x": "Un party game cooperativo in cui tutti i giocatori collaborano per far indovinare una parola misteriosa a uno di loro. A ogni turno, i giocatori scrivono segretamente un indizio di una sola parola. Il trucco? Tutti gli indizi identici vengono annullati, quindi bisogna essere originali ma non troppo astrusi!"
+ },
+ {
+  "id": "karak-2",
+  "t": "Karak 2",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "45 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Avventura",
+   "Dadi"
+  ],
+  "x": "In questo seguito del celebre dungeon crawler, gli eroi esplorano il mondo in superficie abbandonando i sotterranei. Al classico sistema di combattimento con i dadi e raccolta tesori, si aggiunge una componente di strategia gestionale che richiede di accumulare risorse per costruire città e reclutare truppe per sconfiggere l'Oscuro Generale. L'aggiunta dell'espansione Imperium potenzia l'esperienza di gioco introducendo nuovi contenuti e dinamiche strategiche."
+ },
+ {
+  "id": "kingdomino",
+  "t": "Kingdomino",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "15-25 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un gioco che rivisita in modo intelligente il classico domino. I giocatori sono re che cercano di espandere il proprio regno collegando tessere che raffigurano diversi tipi di paesaggio. L'obiettivo è creare le aree più vaste e preziose."
+ },
+ {
+  "id": "le-case-della-follia",
+  "t": "Le Case della Follia",
+  "s": "c",
+  "pl": "1-5",
+  "dl": "120-180 minuti",
+  "e": 14,
+  "f": "Medio/Difficile",
+  "g": [
+   "Cooperativo",
+   "Investigativo",
+   "Avventura"
+  ],
+  "x": "Un gioco da tavolo cooperativo di orrore e investigazione ispirato ai miti di H.P. Lovecraft. Guidati da un'app che gestisce la narrazione e i mostri, i giocatori esplorano dimore infestate e luoghi oscuri per risolvere enigmi e combattere forze soprannaturali. Ogni scenario offre una trama unica e ramificata."
+ },
+ {
+  "id": "le-catacombe-di-karak",
+  "t": "Le Catacombe di Karak",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "45 minuti",
+  "e": 7,
+  "f": "Facile",
+  "g": [
+   "Avventura",
+   "Dadi",
+   "Famiglia"
+  ],
+  "x": "Un gioco d'avventura in cui i giocatori esplorano le catacombe del castello di Karak, combattendo mostri e raccogliendo tesori. Ogni giocatore sceglie uno dei sei eroi, ognuno con abilità uniche, e si addentra in un labirinto che cambia a ogni partita. L'espansione Regent aggiunge nuovi eroi, nuove stanze, nuovi mostri e una modalità di gioco alternativa che aumenta la sfida e la rigiocabilità."
+ },
+ {
+  "id": "le-rovine-perdute-di-arnak",
+  "t": "Le Rovine Perdute di Arnak",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "30-120 minuti",
+  "e": 12,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco che combina deck-building e piazzamento lavoratori. I giocatori guidano una spedizione su un'isola inesplorata per scoprire i segreti di una civiltà perduta. Dovranno gestire risorse, acquistare nuovi oggetti, esplorare l'isola, sconfiggere temibili guardiani e accumulare conoscenza per vincere la partita."
+ },
+ {
+  "id": "lettere-da-whitechapel",
+  "t": "Lettere da Whitechapel",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "90-120 minuti",
+  "e": 14,
+  "f": "Medio",
+  "g": [
+   "Deduzione"
+  ],
+  "x": "Un raffinato gioco di investigazione basato sul movimento nascosto e la deduzione. Ambientato nel quartiere londinese di Whitechapel nel 1888, un giocatore veste i panni del famigerato Jack lo Squartatore mentre gli altri interpretano gli ispettori di Scotland Yard. Jack deve compiere i suoi crimini e muoversi segretamente sul tabellone verso il proprio nascondiglio; i detective collaborano per raccogliere indizi, restringere il campo di ricerca e tentare di catturare l'assassino prima che riesca a completare la sua serie di delitti."
+ },
+ {
+  "id": "living-forest",
+  "t": "Living Forest",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "40 minuti",
+  "e": 8,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco che unisce deck-building e meccaniche di \"push your luck\". I giocatori impersonano Spiriti della Natura che devono salvare la Foresta sacra dalle fiamme di Onibi. A ogni turno, rivelano carte Animale Guardiano per ottenere elementi ma devono fermarsi prima di rivelare tre animali solitari per poter svolgere due azioni. Le azioni includono spegnere incendi, piantare alberi protettivi o avanzare nel Cerchio degli Spiriti."
+ },
+ {
+  "id": "living-forest-duel",
+  "t": "Living Forest Duel",
+  "s": "c",
+  "pl": "2",
+  "dl": "20 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Una versione competitiva per due giocatori del celebre Living Forest. Gli spiriti dell’Estate e dell’Inverno si affrontano per proteggere la foresta sacra, cercando di essere i primi a soddisfare una delle quattro condizioni di vittoria: piantare un rettangolo di alberi 3x3, raccogliere 7 segnalini fuoco, avere solo animali della propria stagione nella linea di reclutamento o respingere Onibi dalla parte dell'avversario. Il gioco mantiene la meccanica di \"push your luck\" (sfida la sorte) dell'originale, ma la adatta a uno scontro testa a testa più teso e rapido."
+ },
+ {
+  "id": "lupus-in-tabula",
+  "t": "Lupus in Tabula",
+  "s": "c",
+  "pl": "8-24",
+  "dl": "20-40 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Bluff",
+   "Deduzione"
+  ],
+  "x": "Un gioco di deduzione sociale e bluff in cui i giocatori sono divisi segretamente in due fazioni: i lupi mannari e gli abitanti del villaggio. Di notte, i lupi mannari scelgono una vittima da eliminare. Di giorno, tutti i giocatori discutono e votano per linciare un sospettato. L'obiettivo degli abitanti è eliminare tutti i lupi mannari, mentre i lupi mannari cercano di superare in numero gli abitanti."
+ },
+ {
+  "id": "lying-pirates",
+  "t": "Lying Pirates",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "45-90 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Dadi",
+   "Bluff"
+  ],
+  "x": "Un avvincente gioco di dadi, bluff e strategia ambientato nel mondo della pirateria. I giocatori navigano su una mappa modulare affrontando eventi imprevisti e mostri marini, ma il cuore della sfida risiede nei duelli a colpi di dadi nascosti in cui è fondamentale mentire con astuzia e scoprire i bluff degli avversari. Carte azione speciali e la gestione della propria ciurma aggiungono colpi di scena a ogni round, rendendo la corsa verso il tesoro finale tesa e ricca di interazione diretta."
+ },
+ {
+  "id": "maestro-makatsu",
+  "t": "Maestro Makatsu",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "30 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte rapido e strategico di gestione della mano e tempismo, ideato da Reiner Knizia. I giocatori vestono i panni di abili ninja in competizione per conquistare il favore del leggendario maestro. L'obiettivo non è accumulare punti, ma evitarli con astuzia e lungimiranza nel corso di tre manche serrate. Il vero trionfo appartiene a chi riesce a restare nell'ombra e a terminare la partita con il minor numero di penalità."
+ },
+ {
+  "id": "mascarade",
+  "t": "Mascarade",
+  "s": "c",
+  "pl": "2-13",
+  "dl": "30 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Party game",
+   "Bluff",
+   "Carte"
+  ],
+  "x": "Un party game di bluff in cui i giocatori hanno ruoli segreti (re, ladro, strega, ecc.) e cercano di accumulare 13 monete d'oro. A ogni turno, i giocatori possono scambiare la propria carta personaggio (o fingere di farlo), guardare la propria carta o dichiarare di essere un personaggio per usarne il potere. Il problema è che nessuno è mai sicuro di quale personaggio abbia in mano!"
+ },
+ {
+  "id": "mesos",
+  "t": "Mesos",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "20-50 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte in cui i giocatori vestono i panni di capi tribù nell'era mesolitica. Attraverso un'originale meccanica di \"draft a serpentina\", i giocatori scelgono quando agire per reclutare membri della tribù, costruire edifici e accumulare prestigio, bilanciando l'urgenza di scegliere per primi con il vantaggio di ottenere più risorse scegliendo per ultimi."
+ },
+ {
+  "id": "mind-up",
+  "t": "Mind Up!",
+  "s": "c",
+  "pl": "3-6",
+  "dl": "20 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte ingegnoso basato sulla gestione della mano e sulla selezione simultanea delle azioni. I giocatori rivelano contemporaneamente una carta per formare una nuova fila ordinata dal valore più basso al più alto; in base alla posizione della carta giocata, si preleva una carta dalla fila precedente per accumulare punti (basati sul colore) o per ricostituire la propria mano per i round successivi."
+ },
+ {
+  "id": "momo",
+  "t": "Momo",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "15 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Parole"
+  ],
+  "x": "Un party game di parole frenetico in cui tutti giocano contemporaneamente. A ogni round compaiono nuovi vincoli (lettere obbligatorie o vietate, numero di sillabe, temi, accenti o regole a sorpresa) e bisogna trovare e gridare al momento giusto una parola che li rispetti tutti. Chi è troppo lento perde, ma chi è troppo precipitoso rischia di sbagliare."
+ },
+ {
+  "id": "monopoly",
+  "t": "Monopoly",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "60-180 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Famiglia"
+  ],
+  "x": "Il gioco di contrattazione più famoso al mondo. I giocatori si muovono sul tabellone comprando proprietà, costruendo case e alberghi e riscuotendo affitti. L'obiettivo è accumulare una fortuna e mandare in bancarotta tutti gli avversari, diventando l'unico magnate rimasto in gioco."
+ },
+ {
+  "id": "monopoly-bid",
+  "t": "Monopoly: Bid",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "20 minuti",
+  "e": 7,
+  "f": "Facile",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Un gioco di carte rapido e dinamico in cui i giocatori partecipano ad aste al buio per acquistare proprietà. Si usano carte denaro per fare offerte e carte azione per rubare proprietà agli avversari o per pescare più carte. L'obiettivo è collezionare 3 serie complete di proprietà."
+ },
+ {
+  "id": "munchkin",
+  "t": "Munchkin",
+  "s": "c",
+  "pl": "3-6",
+  "dl": "60-120 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte",
+   "Avventura"
+  ],
+  "x": "Un gioco di carte umoristico che fa la parodia dei classici giochi di ruolo. I giocatori sfondano porte, combattono mostri, raccolgono tesori e si pugnalano alle spalle a vicenda per essere i primi a raggiungere il livello 10. Il motto è \"Uccidi i mostri, ruba il tesoro, pugnala i tuoi amici\"."
+ },
+ {
+  "id": "mysterium",
+  "t": "Mysterium",
+  "s": "c",
+  "pl": "2-7",
+  "dl": "42 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Deduzione"
+  ],
+  "x": "Un gioco cooperativo asimmetrico in cui un giocatore interpreta un fantasma e gli altri sono dei medium. Il fantasma, che non può parlare, deve guidare i medium a indovinare il colpevole, il luogo e l'arma del suo omicidio, comunicando solo attraverso carte visione splendidamente illustrate. È una corsa contro il tempo per risolvere il mistero prima che la connessione con il mondo degli spiriti svanisca."
+ },
+ {
+  "id": "mork-borg",
+  "t": "Mörk Borg",
+  "s": "c",
+  "pl": "2-6 (variabile per sessione)",
+  "dl": "60-180 minuti (variabile per sessione)",
+  "e": 16,
+  "f": "Medio",
+  "g": [
+   "Gioco di ruolo",
+   "Avventura"
+  ],
+  "x": "Un gioco di ruolo fantasy apocalittico, cupo, spietato e caratterizzato da un'estetica punk-visiva fortemente marcata e particolare. I giocatori interpretano anime perse che cercano di sopravvivere e trarre il massimo in un mondo morente, devastato da profezie inevitabili e piaghe bibliche. La collezione include il manuale base, che racchiude l'intero regolamento leggero e flessibile orientato all'azione, le tabelle per la generazione rapida dei personaggi, i mostri grotteschi e un'avventura introduttiva dungeon crawler per immergersi immediatamente in questa disperata atmosfera dark."
+ },
+ {
+  "id": "nemesis",
+  "t": "Nemesis",
+  "s": "c",
+  "pl": "1-5",
+  "dl": "90-180 minuti",
+  "e": 12,
+  "f": "Difficile",
+  "g": [
+   "Strategico",
+   "Avventura"
+  ],
+  "x": "Un gioco semi-cooperativo di sopravvivenza horror-fantascientifica. I giocatori si risvegliano dal sonno criogenico su un'astronave infestata da letali creature aliene. L'obiettivo primario è sopravvivere e tornare sulla Terra, ma ogni giocatore ha anche un obiettivo segreto (spesso in conflitto con quelli degli altri) che rende l'atmosfera carica di paranoia, bluff e tradimenti."
+ },
+ {
+  "id": "nidavellir",
+  "t": "Nidavellir",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "45 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un gioco di \"coin-building\" (costruzione monete) ambientato nel regno dei Nani. I giocatori visitano le taverne per reclutare la squadra di nani più valorosa per sconfiggere il drago Fafnir. La meccanica centrale è l'asta cieca: offri monete per reclutare, ma se offri la moneta \"0\", puoi scambiare una delle tue monete con una di valore più alto dalla riserva, migliorando il tuo potere d'acquisto per i turni futuri."
+ },
+ {
+  "id": "nome-in-codice",
+  "t": "Nome in Codice",
+  "s": "c",
+  "pl": "2-8+",
+  "dl": "15 minuti",
+  "e": 14,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Parole"
+  ],
+  "x": "Un gioco di parole e deduzione a squadre. Due capisquadra danno indizi di una sola parola per far indovinare ai propri compagni le carte della propria squadra, disposte su una griglia. Bisogna evitare di far indovinare le parole degli avversari e, soprattutto, la carta \"assassino\" che fa perdere immediatamente la partita."
+ },
+ {
+  "id": "not-enough-mana",
+  "t": "Not Enough Mana",
+  "s": "c",
+  "pl": "3-6",
+  "dl": "60-120 minuti",
+  "e": 18,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Carte"
+  ],
+  "x": "Un party game demenziale (classificato come \"drinking card game\") in cui i giocatori interpretano maghi temerari che si affrontano a colpi di incantesimi, maledizioni e artefatti. L'obiettivo è eliminare gli avversari azzerando i loro punti vita, ma con una meccanica unica: per ricaricare il mana e lanciare gli incantesimi, i giocatori devono bere fisicamente sorsi della propria \"pozione\" (che sia alcolica o analcolica). Bisogna bilanciare la voglia di lanciare magie potenti con il rischio di bere troppo, poiché superare il limite massimo di mana comporta l'eliminazione per K.O."
+ },
+ {
+  "id": "oh-my-pigeons",
+  "t": "Oh My Pigeons!",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "15 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Un gioco di carte veloce e divertente in cui i giocatori competono per attrarre il maggior numero di piccioni sulla propria panchina. A ogni turno, si usano carte e un dado per dare da mangiare ai piccioni, rubarli agli avversari o spaventarli per farli volare via dalle panchine degli altri giocatori. Vince il primo che riempie la propria panchina."
+ },
+ {
+  "id": "paleo",
+  "t": "Paleo",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "45-60 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Avventura"
+  ],
+  "x": "Un gioco da tavolo cooperativo ambientato nell'età della pietra in cui i giocatori rappresentano una tribù di uomini primitivi. L'obiettivo è sopravvivere ai pericoli della preistoria, esplorare il mondo, creare utensili e completare una pittura rupestre prima che la tribù si estingua."
+ },
+ {
+  "id": "pandemic",
+  "t": "Pandemic",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "45 minuti",
+  "e": 8,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Strategico"
+  ],
+  "x": "Un acclamato gioco cooperativo in cui i giocatori formano una squadra di specialisti per combattere quattro malattie letali che si stanno diffondendo nel mondo. Viaggiando tra le città, i giocatori devono collaborare per curare i focolai e scoprire le cure prima che l'umanità venga sopraffatta dalla pandemia."
+ },
+ {
+  "id": "paranormal-detectives",
+  "t": "Paranormal Detectives",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "45 minuti",
+  "e": 12,
+  "f": "Facile/Medio",
+  "g": [
+   "Party game",
+   "Deduzione"
+  ],
+  "x": "Un gioco di deduzione e party game asimmetrico in cui un giocatore assume il ruolo di un fantasma appena deceduto, mentre gli altri interpretano dei detective del paranormale incaricati di indagare sulla sua morte. I detective pongono domande aperte al fantasma per scoprire chi lo ha ucciso, dove, come, perché e con quale arma. Il fantasma non può parlare, ma deve rispondere alle domande utilizzando metodi di comunicazione insoliti e creativi forniti dal gioco, come disporre dei nodi su una corda, comporre parole su una tavola spiritica, usare carte dei tarocchi o persino disegnare con il dito sulla schiena dei detective. Il primo giocatore che riesce a ricostruire correttamente tutti gli elementi chiave del delitto vince la partita."
+ },
+ {
+  "id": "patchwork",
+  "t": "Patchwork",
+  "s": "c",
+  "pl": "2",
+  "dl": "15-30 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere"
+  ],
+  "x": "Un acclamato gioco per due giocatori in cui si compete per creare la migliore (e più completa) trapunta patchwork. I giocatori scelgono pezze di stoffa di varie forme e dimensioni, spendendo bottoni (la valuta del gioco) e tempo (la risorsa che determina il turno), cercando di riempire la propria plancia senza lasciare spazi vuoti."
+ },
+ {
+  "id": "perudo",
+  "t": "Perudo",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "15-30 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Dadi",
+   "Bluff"
+  ],
+  "x": "Un gioco di dadi e bluff in cui ogni giocatore ha un bicchiere e un set di dadi. I giocatori lanciano i dadi e li tengono nascosti sotto il bicchiere, poi a turno dichiarano quanti dadi di un certo valore pensano ci siano in totale sul tavolo. Le dichiarazioni devono essere sempre crescenti, finché un giocatore non dubita dell'ultima dichiarazione e si rivelano tutti i dadi. Chi sbaglia, perde un dado. L'ultimo giocatore a rimanere con almeno un dado vince."
+ },
+ {
+  "id": "picto-rush",
+  "t": "Picto Rush",
+  "s": "c",
+  "pl": "3-8",
+  "dl": "20 minuti",
+  "e": 10,
+  "f": "Molto facile",
+  "g": [
+   "Party game",
+   "Disegno"
+  ],
+  "x": "Un party game di disegno e memoria. Si parte scarabocchiando 20 parole in 20 secondi: non conta disegnare bene, perché poi la sfida diventa ricordare che cosa rappresenta ogni disegno e abbinarlo alla parola giusta per guadagnare punti, battendo sul tempo gli avversari. Velocità, memoria e un pizzico di astuzia decidono la partita."
+ },
+ {
+  "id": "playstocene",
+  "t": "Playstocene",
+  "s": "a",
+  "pl": "2-6",
+  "dl": "60-90 minuti",
+  "e": 12,
+  "f": "Medio",
+  "g": [
+   "Famiglia"
+  ],
+  "x": "Un gioco da tavolo a tema paleontologico ambientato nel Pleistocene italiano e basato su fossili reali. Ogni giocatore impersona uno dei grandi mammiferi dell'epoca, come il mammut o la iena gigante, e deve completare l'obiettivo pescato all'inizio della partita. Le dinamiche di sopravvivenza sono influenzate dal clima: le carte evento modificano dinamicamente gli ambienti del tabellone (giungla, foresta di conifere, steppa, foresta temperata), costringendo i giocatori ad adattare costantemente la propria strategia."
+ },
+ {
+  "id": "principi-di-firenze",
+  "t": "Principi di Firenze",
+  "s": "c",
+  "pl": "1-5",
+  "dl": "90-120 minuti",
+  "e": 12,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un acclamato gioco strategico in cui i giocatori impersonano i capifamiglia di nobili casate nella Firenze rinascimentale. Attraverso un'intelligente meccanica di aste e piazzamento tessere, i giocatori competono per ingaggiare gli artisti migliori, realizzare le opere d'arte più prestigiose e costruire i palazzi più sontuosi per guadagnare il maggior numero di punti fama."
+ },
+ {
+  "id": "puerto-rico",
+  "t": "Puerto Rico",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "90-150 minuti",
+  "e": 12,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un classico gioco di gestione risorse e selezione di ruoli in cui i giocatori, nei panni di piantatori, cercano di far prosperare la propria isola coloniale coltivando piantagioni e vendendo merci per ottenere punti vittoria e costruire edifici, dove la scelta del ruolo giusto al momento giusto è fondamentale."
+ },
+ {
+  "id": "quest-request",
+  "t": "Quest & Request",
+  "s": "a",
+  "pl": "1-5",
+  "dl": "90 minuti",
+  "e": 14,
+  "f": "Medio",
+  "g": [
+   "Avventura",
+   "Dadi"
+  ],
+  "x": "Un dungeon crawler e arena strategico creato da QDSS (Quei Due Sul Server), ambientato nel corrotto e ironico mondo fantasy di Remolith. Le partite uniscono fasi di esplorazione tattica sulla mappa a intensi scontri nell'arena con elementi personalizzabili. Il gioco è strutturato per offrire regole facili da assimilare ma con un'elevata rigiocabilità, condita dall'umorismo e dallo stile dissacrante dei suoi autori."
+ },
+ {
+  "id": "quickstop",
+  "t": "Quickstop",
+  "s": "c",
+  "pl": "2-7",
+  "dl": "15-20 minuti",
+  "e": 10,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Parole"
+  ],
+  "x": "Una rivisitazione frenetica del classico \"Nomi, Cose, Città\". Ogni giocatore ha una mano di 5 carte, ciascuna con una lettera dell'alfabeto. Quando viene rivelata una categoria (es. \"Qualcosa che trovi in cucina\"), i giocatori devono essere i più veloci a gridare una parola attinente che inizi con una delle loro lettere e scartare la carta corrispondente. L'obiettivo è liberarsi di tutte le carte prima degli avversari in una sfida di riflessi e vocaboli."
+ },
+ {
+  "id": "railroad-tiles",
+  "t": "Railroad Tiles",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "30-45 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "L'evoluzione del celebre Railroad Ink in un gioco da tavolo di piazzamento tessere. I giocatori costruiscono una rete di ferrovie e autostrade sulla propria plancia personale, draftando tessere da una riserva comune. L'obiettivo è creare connessioni efficienti, evitare percorsi interrotti e posizionare treni, auto e viaggiatori per massimizzare il punteggio. L'esperienza di gioco può essere ulteriormente personalizzata e ampliata grazie a numerose espansioni tematiche, tra cui Forest, Canals, Monuments, Lakes, Desert, Countryside, World ed Energy, che introducono nuovi elementi paesaggistici, meccaniche uniche e sfide strategiche inedite da integrare alle proprie reti di trasporto."
+ },
+ {
+  "id": "rebel-princess",
+  "t": "Rebel Princess",
+  "s": "c",
+  "pl": "3-6",
+  "dl": "30-40 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte \"trick-taking\" (prese) ispirato alle fiabe, ma al contrario: le principesse vogliono restare single! I giocatori devono evitare di raccogliere carte \"principe\" (che rappresentano proposte di matrimonio) e soprattutto il Principe Ranocchio. Ogni principessa ha abilità speciali e ogni round introduce regole diverse per rendere la sfida sempre varia."
+ },
+ {
+  "id": "regicide",
+  "t": "Regicide",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "10-30 minuti",
+  "e": 10,
+  "f": "Facile/Medio",
+  "g": [
+   "Cooperativo",
+   "Carte"
+  ],
+  "x": "Un gioco di carte cooperativo fantasy che usa un mazzo di carte da gioco illustrato. I giocatori collaborano per sconfiggere i 12 nemici del castello corrotto: prima i Fanti, poi le Regine e infine i Re. A turno si gioca una carta per attaccare il nemico, sfruttando il potere del suo seme (cuori, quadri, fiori o picche), e subito dopo bisogna scartare carte per resistere al suo contrattacco. La comunicazione tra i giocatori è limitata e si vince sconfiggendo l'ultimo Re."
+ },
+ {
+  "id": "res-arcana",
+  "t": "Res Arcana",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "30-60 minuti",
+  "e": 12,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un avvincente gioco di carte e gestione risorse in cui i giocatori, nei panni di potenti maghi alchemici, competono per il controllo di monumenti antichi e luoghi di potere. Utilizzando cinque tipi di essenze magiche (Vita, Morte, Impeto, Calma e Oro), ogni giocatore deve ottimizzare il proprio mazzo personale di soli otto artefatti per creare combo veloci ed efficaci, puntando a raggiungere per primo la soglia dei 10 punti vittoria."
+ },
+ {
+  "id": "revive",
+  "t": "Revive",
+  "s": "w",
+  "pl": "1-4",
+  "dl": "90-120 minuti",
+  "e": 14,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un profondo eurogame fantascientifico ambientato secoli dopo il congelamento globale della Terra. Alla guida di una tribù unica dotata di poteri asimmetrici, i giocatori esplorano la mappa modulare, costruiscono insediamenti ed estraggono antichi artefatti per ripopolare il pianeta. Il sistema si basa su una plancia a doppio strato con alberi tecnologici da sbloccare e carte a duplice funzione per innescare combo ad alta efficienza."
+ },
+ {
+  "id": "ricochet-robots",
+  "t": "Ricochet Robots",
+  "s": "c",
+  "pl": "1-99 (praticamente illimitato)",
+  "dl": "30 minuti",
+  "e": 8,
+  "f": "Medio",
+  "g": [
+   "Riflessi"
+  ],
+  "x": "Un classico e geniale rompicapo di logica visiva in tempo reale ideato da Alex Randolph. Tutti i giocatori osservano simultaneamente il tabellone modulare cercando di calcolare a mente il percorso più breve per far arrivare un robot bersaglio alla sua destinazione. La regola d'oro è che i robot si muovono solo in linea retta e non possono fermarsi o svoltare finché non urtano un ostacolo (un muro o un altro robot). È una sfida frenetica in cui tutti competono contemporaneamente per annunciare e dimostrare la soluzione con il minor numero di mosse."
+ },
+ {
+  "id": "risiko",
+  "t": "Risiko!",
+  "s": "c",
+  "pl": "3-6",
+  "dl": "60-120 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Dadi"
+  ],
+  "x": "Un gioco di strategia e conquista in cui i giocatori si sfidano per il dominio del mondo. Ogni giocatore guida un'armata con l'obiettivo di raggiungere il proprio obiettivo segreto, che può consistere nel conquistare determinati continenti o nell'eliminare un avversario. La fortuna nel lancio dei dadi si unisce alla pianificazione strategica per un'esperienza di gioco sempre avvincente."
+ },
+ {
+  "id": "root",
+  "t": "Root",
+  "s": "w",
+  "pl": "2-4",
+  "dl": "60-90 minuti",
+  "e": 10,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un wargame asimmetrico di avventura e conquista nel bosco. Ogni giocatore controlla una fazione con regole e obiettivi completamente diversi: la Marchesa de Gatto costruisce edifici e recluta truppe, la Dinastia delle Aquile deve programmare rigidamente le proprie azioni, l'Alleanza dei Boschi trama nell'ombra per la rivoluzione e il Vagabondo gioca un gioco di ruolo solitario, stringendo e rompendo alleanze."
+ },
+ {
+  "id": "rush-bash",
+  "t": "Rush & Bash",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "30 minuti",
+  "e": 7,
+  "f": "Facile",
+  "g": [
+   "Famiglia"
+  ],
+  "x": "Un gioco di corse automobilistiche demenziale e ricco di azione. I giocatori si sfidano su circuiti avventurosi, utilizzando armi speciali e abilità uniche per ostacolare gli avversari e tagliare per primi il traguardo."
+ },
+ {
+  "id": "sagrada",
+  "t": "Sagrada",
+  "s": "c",
+  "pl": "1-6 (con espansione)",
+  "dl": "30-45 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Dadi",
+   "Famiglia"
+  ],
+  "x": "Un gioco di dadi e puzzle in cui i giocatori sono artisti che competono per creare la vetrata più bella della Sagrada Familia. A ogni turno, i giocatori scelgono dadi colorati da una riserva comune e li piazzano sulla propria plancia, rispettando vincoli di colore e valore. L'obiettivo è completare la propria vetrata soddisfacendo gli obiettivi pubblici e privati. L'espansione per 5-6 giocatori aggiunge nuovi dadi, plance e obiettivi per poter giocare in gruppi più numerosi."
+ },
+ {
+  "id": "samurai-sword",
+  "t": "Samurai Sword",
+  "s": "c",
+  "pl": "3-7",
+  "dl": "20-40 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte",
+   "Bluff"
+  ],
+  "x": "Un gioco di carte a ruoli segreti ambientato nel Giappone feudale, basato sulle meccaniche di Bang! ma senza l'eliminazione dei giocatori. I partecipanti interpretano Shogun, Samurai, Ninja e Ronin, combattendo tra loro per sottrarre Punti Onore agli avversari. La partita termina quando un giocatore perde il suo ultimo Punto Onore e vince la squadra con il maggior onore accumulato."
+ },
+ {
+  "id": "scythe",
+  "t": "Scythe",
+  "s": "c",
+  "pl": "1-5",
+  "dl": "90-115 minuti",
+  "e": 14,
+  "f": "Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un gioco di strategia e \"engine-building\" ambientato in una versione alternativa degli anni '20, dove cinque fazioni asimmetriche competono per il controllo di un'Europa dell'Est post-bellica, utilizzando giganteschi mech da guerra. I giocatori ottimizzano le proprie azioni per produrre risorse, costruire strutture, schierare mech e completare obiettivi segreti, in una costante tensione di conflitto imminente."
+ },
+ {
+  "id": "seti",
+  "t": "Seti",
+  "s": "w",
+  "pl": "1-4",
+  "dl": "90-120 minuti",
+  "e": 12,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico"
+  ],
+  "x": "Un complesso eurogame a tema scientifico che omaggia l'esplorazione spaziale. I giocatori guidano istituti scientifici incaricati di cercare tracce di vita extraterrestre. Il gioco combina la gestione di un osservatorio terrestre con il lancio di sonde nel sistema solare, analizzando segnali e gestendo risorse e tecnologie per fare la scoperta più importante della storia dell'umanità."
+ },
+ {
+  "id": "sky-team",
+  "t": "Sky Team",
+  "s": "c",
+  "pl": "2",
+  "dl": "15-20 minuti",
+  "e": 12,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Dadi"
+  ],
+  "x": "Un intenso gioco collaborativo a due giocatori di piazzamento dadi in cui impersonate il pilota e il copilota di un aereo di linea. L'obiettivo è far atterrare l'aereo in sicurezza in diversi aeroporti del mondo, coordinando le azioni (regolare la velocità, bilanciare l'aereo, usare i flap) e comunicando in modo limitato. Richiede nervi saldi e grande coordinazione!"
+ },
+ {
+  "id": "spirit-island",
+  "t": "Spirit Island",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "90-120 minuti",
+  "e": 13,
+  "f": "Difficile",
+  "g": [
+   "Cooperativo",
+   "Strategico"
+  ],
+  "x": "Un acclamato gioco cooperativo complesso in cui i giocatori impersonano potenti spiriti della natura che collaborano per difendere la loro isola dalla colonizzazione di invasori stranieri. Attraverso la gestione di poteri asimmetrici e il controllo dell'area, gli spiriti devono generare paura e distruggere gli insediamenti nemici prima che la piaga dei coloni distrugga l'ecosistema."
+ },
+ {
+  "id": "splendor",
+  "t": "Splendor",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "30 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di strategia basato sulla gestione di risorse e sulla costruzione di un \"motore\" di gioco. I giocatori sono mercanti di gemme del Rinascimento che acquistano miniere, mezzi di trasporto e botteghe (rappresentate da carte) per accumulare prestigio. L'obiettivo è essere il primo a raggiungere 15 punti prestigio e attirare la visita dei nobili. L'espansione Le Città di Splendor aggiunge quattro moduli, tra cui La Via della Seta, che introducono nuove regole, poteri speciali e percorsi alternativi per la vittoria."
+ },
+ {
+  "id": "splendor-duel",
+  "t": "Splendor Duel",
+  "s": "c",
+  "pl": "2",
+  "dl": "30 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "La versione per due giocatori del celebre Splendor, pensata per una sfida testa a testa più strategica e interattiva. Pur mantenendo le meccaniche di base, introduce un nuovo sistema di acquisizione delle gemme e tre diverse condizioni di vittoria (punti prestigio, corone o prestigio in un unico colore), rendendo ogni mossa più tesa e calcolata."
+ },
+ {
+  "id": "stay-cool",
+  "t": "Stay Cool",
+  "s": "c",
+  "pl": "3-7",
+  "dl": "15-30 minuti",
+  "e": 12,
+  "f": "Facile/Medio",
+  "g": [
+   "Party game",
+   "Parole"
+  ],
+  "x": "Un esilarante party game che testa la tua capacità di multitasking sotto pressione. I giocatori devono rispondere contemporaneamente a due tipi di domande: quelle verbali poste da un giocatore e quelle scritte (usando i dadi) poste da un altro, il tutto mentre la clessidra scorre."
+ },
+ {
+  "id": "sulle-orme-di-darwin",
+  "t": "Sulle Orme di Darwin",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "20-30 minuti",
+  "e": 8,
+  "f": "Facile/Medio",
+  "g": [
+   "Tessere",
+   "Famiglia"
+  ],
+  "x": "Un gioco di piazzamento tessere e set collection in cui i giocatori, nei panni di giovani naturalisti, aiutano Charles Darwin a completare \"L'origine delle specie\". A ogni turno, si scelgono tessere animale dal tabellone per posizionarle sulla propria plancia, cercando di soddisfare obiettivi di punteggio basati su specie, continenti e teorie scientifiche."
+ },
+ {
+  "id": "si-oscuro-signore-set-base-verde-e-rosso",
+  "t": "Sì, Oscuro Signore! (Set Base Verde e Rosso)",
+  "s": "c",
+  "pl": "4-16",
+  "dl": "20-30 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Carte"
+  ],
+  "x": "Un party game di narrazione e improvvisazione in cui un giocatore interpreta l'Oscuro Signore, Rigor Mortis, e gli altri sono i suoi inetti servitori. I servitori, di ritorno da una missione fallita, devono inventare scuse strampalate e scaricare la colpa l'uno sull'altro per evitare l'ira del loro padrone. Il gioco si basa sull'uso di carte \"spunto\" per costruire le proprie storie e carte \"azione\" per interrompere gli altri e scaricare il barile. I due set base (rosso e verde) sono giochi completi che possono essere giocati separatamente o combinati per un'esperienza ancora più ricca e caotica."
+ },
+ {
+  "id": "taboo",
+  "t": "Taboo",
+  "s": "c",
+  "pl": "4+",
+  "dl": "20 minuti",
+  "e": 13,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Parole"
+  ],
+  "x": "Il classico party game delle \"parole proibite\". I giocatori, divisi in squadre, devono far indovinare ai propri compagni una parola senza pronunciare una delle cinque parole \"taboo\" elencate sulla carta. Il tutto mentre un avversario controlla e un timer scorre, rendendo la sfida frenetica e divertentissima."
+ },
+ {
+  "id": "the-castles-of-burgundy-20-anniversario",
+  "t": "The Castles of Burgundy - 20° Anniversario",
+  "s": "c",
+  "pl": "1-4",
+  "dl": "70-120 minuti",
+  "e": 12,
+  "f": "Medio/Difficile",
+  "g": [
+   "Strategico",
+   "Dadi"
+  ],
+  "x": "Un pilastro dei giochi di strategia ambientato nella Francia del XV secolo. I giocatori interpretano nobili impegnati a sviluppare il proprio principato nella valle della Borgogna tramite il draft di tessere e la gestione dei dadi. Costruendo insediamenti, castelli, miniere e allevamenti, ogni scelta influisce sulla prosperità del proprio dominio. L'edizione del 20° anniversario è la versione definitiva che racchiude il gioco base, tutte le espansioni rilasciate e componenti graficamente rinnovati."
+ },
+ {
+  "id": "the-club",
+  "t": "The Club",
+  "s": "c",
+  "pl": "2-10",
+  "dl": "15 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Party game",
+   "Deduzione"
+  ],
+  "x": "Un party game di deduzione in cui a ogni turno un giocatore stabilisce una regola segreta (es. \"solo carte con animali\") che gli altri devono scoprire giocando carte dalla propria mano. L'obiettivo è individuare la regola nascosta per guadagnare punti in una sfida che stimola il pensiero laterale e l'osservazione."
+ },
+ {
+  "id": "the-crew-alla-scoperta-del-pianeta-nove",
+  "t": "The Crew: Alla Scoperta del Pianeta Nove",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "20 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Carte"
+  ],
+  "x": "Un gioco di prese cooperativo in cui i giocatori sono astronauti in una missione spaziale. In una serie di 50 missioni a difficoltà crescente, i giocatori devono collaborare per vincere determinate \"prese\" con carte specifiche. La difficoltà sta nel fatto che la comunicazione è estremamente limitata, costringendo i giocatori a dedurre le intenzioni dei compagni e a pianificare le proprie giocate con grande astuzia."
+ },
+ {
+  "id": "the-mind",
+  "t": "The Mind",
+  "s": "c",
+  "pl": "2-4",
+  "dl": "15-20 minuti",
+  "e": 8,
+  "f": "Molto facile",
+  "g": [
+   "Cooperativo",
+   "Carte"
+  ],
+  "x": "Un gioco di carte cooperativo in cui i giocatori devono giocare le carte numerate dalla propria mano in ordine crescente, senza poter comunicare in alcun modo. È un'esperienza di gioco basata sull'intuizione, la sintonia e la capacità di \"leggere\" gli altri giocatori."
+ },
+ {
+  "id": "the-wolves",
+  "t": "The Wolves",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "75 minuti",
+  "e": 14,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Tessere"
+  ],
+  "x": "Un profondo gioco strategico di controllo territorio e piazzamento tessere in cui i giocatori guidano un branco di lupi con l'obiettivo di dominare la regione. Attraverso un'originale meccanica di selezione delle azioni basata sul capovolgimento di tessere terreno bifacciali, i lupi devono muoversi, cacciare prede, reclutare lupi solitari e stabilire tane per espandere il proprio controllo sui vari biomi. La competizione è serrata e richiede una pianificazione attenta, poiché i giocatori si contendono le maggioranze nelle diverse regioni durante tre fasi di punteggio calcolate nel corso della partita."
+ },
+ {
+  "id": "ticket-to-ride-europa",
+  "t": "Ticket to Ride: Europa",
+  "s": "c",
+  "pl": "2-5",
+  "dl": "30-60 minuti",
+  "e": 8,
+  "f": "Facile",
+  "g": [
+   "Famiglia"
+  ],
+  "x": "Un gioco di avventura ferroviaria in cui i giocatori collezionano carte treno per creare percorsi e collegare città in tutta Europa. Si guadagnano punti completando i biglietti destinazione e costruendo la linea ferroviaria più lunga. L'espansione The Heart of Africa aggiunge una nuova mappa e nuove carte terreno che introducono ulteriori sfide strategiche."
+ },
+ {
+  "id": "unlock-escape-adventures",
+  "t": "Unlock!: Escape Adventures",
+  "s": "c",
+  "pl": "1-6",
+  "dl": "60 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Investigativo"
+  ],
+  "x": "Un gioco di carte cooperativo che ricrea l'esperienza di una escape room. I giocatori devono collaborare per risolvere enigmi, combinare oggetti e decifrare codici per fuggire da una serie di scenari avventurosi, il tutto entro un'ora di tempo. Il gioco è guidato da un'app gratuita che scandisce il tempo, fornisce indizi e verifica le soluzioni."
+ },
+ {
+  "id": "uno",
+  "t": "Uno",
+  "s": "c",
+  "pl": "2-10",
+  "dl": "15-30 minuti",
+  "e": 7,
+  "f": "Molto facile",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Un gioco di carte colorato e frenetico in cui l'obiettivo è essere il primo a scartare tutte le proprie carte. I giocatori devono abbinare una carta dalla propria mano a quella in cima al mazzo di scarto per colore o per numero. Carte azione speciali come \"Salta\", \"Inverti\", \"Pesca Due\" e le carte \"Jolly\" aggiungono colpi di scena e rendono ogni partita imprevedibile."
+ },
+ {
+  "id": "uno-flip",
+  "t": "Uno: Flip",
+  "s": "c",
+  "pl": "2-10",
+  "dl": "30 minuti",
+  "e": 7,
+  "f": "Facile",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Una versione di Uno con carte a doppia faccia. Il gioco inizia con il lato \"chiaro\", ma quando viene giocata una carta \"Flip\", tutte le carte (in mano, nel mazzo di pesca e nel mazzo di scarto) vengono girate, rivelando un lato \"scuro\" con nuove azioni e penalità più severe."
+ },
+ {
+  "id": "uno-show-em-no-mercy",
+  "t": "Uno: Show ‘em No Mercy",
+  "s": "c",
+  "pl": "2-6",
+  "dl": "15-30 minuti",
+  "e": 7,
+  "f": "Facile",
+  "g": [
+   "Carte",
+   "Famiglia"
+  ],
+  "x": "Una versione di Uno con regole molto più severe e carte azione ancora più potenti, come \"Pesca 6\", \"Pesca 10\" e \"Salta Tutti\". Introduce la regola \"Senza Pietà\": se un giocatore accumula 25 o più carte in mano, viene eliminato. Si vince scartando tutte le carte o eliminando tutti gli altri giocatori."
+ },
+ {
+  "id": "unstable-unicorns",
+  "t": "Unstable Unicorns",
+  "s": "c",
+  "pl": "2-8",
+  "dl": "30-60 minuti",
+  "e": 14,
+  "f": "Facile/Medio",
+  "g": [
+   "Carte"
+  ],
+  "x": "Un gioco di carte tanto carino quanto spietato in cui i giocatori competono per essere i primi a radunare un esercito di 7 unicorni nella propria stalla. Per riuscirci, useranno magie, potenziamenti e declassamenti per sabotare i piani degli avversari in un caos di arcobaleni e distruzione."
+ },
+ {
+  "id": "vudu",
+  "t": "Vudù",
+  "s": "c",
+  "pl": "2-8 (a seconda delle espansioni)",
+  "dl": "30 minuti",
+  "e": 8,
+  "f": "Molto facile",
+  "g": [
+   "Party game"
+  ],
+  "x": "Un party game dove i giocatori si lanciano maledizioni a vicenda, costringendo gli avversari a mantenere posizioni scomode o a compiere azioni stravaganti. Rompere una maledizione fa guadagnare punti a chi l'ha lanciata. Le espansioni aggiungono nuove scuole di magia e modalità di gioco, come le maledizioni a catena degli Zombi, le potenti magie dei Barbari, le carte con sequel dei Mostri, le maledizioni dominanti degli Alieni e la modalità a squadre di Double Trouble."
+ },
+ {
+  "id": "wingspan",
+  "t": "Wingspan",
+  "s": "c",
+  "pl": "1-5",
+  "dl": "40-70 minuti",
+  "e": 10,
+  "f": "Medio",
+  "g": [
+   "Strategico",
+   "Carte"
+  ],
+  "x": "Un gioco di \"engine-building\" (costruzione di motore) a tema ornitologico, competitivo e di peso medio. I giocatori sono appassionati di uccelli che cercano di scoprire e attrarre le specie migliori nella propria riserva naturale. Ogni uccello giocato attiva una catena di potenti combinazioni in uno dei tre habitat (azioni) disponibili, permettendo di accumulare punti in modi diversi."
+ },
+ {
+  "id": "zombicide-black-plague",
+  "t": "Zombicide: Black Plague",
+  "s": "c",
+  "pl": "1-6",
+  "dl": "60-180 minuti",
+  "e": 14,
+  "f": "Medio",
+  "g": [
+   "Cooperativo",
+   "Avventura"
+  ],
+  "x": "Un gioco da tavolo cooperativo in cui i giocatori vestono i panni di sopravvissuti in un mondo fantasy medievale invaso dagli zombie. Lavorando in squadra, dovranno completare gli obiettivi di diverse missioni, trovare armi più potenti e scatenare la propria furia contro orde di non morti controllate dal gioco stesso."
+ }
+]
