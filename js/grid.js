@@ -283,20 +283,26 @@ export class Grid {
   }
 
   /**
-   * Espande una scheda a tutta riga (id) o chiude quella aperta (null),
-   * animando lo spostamento delle altre schede.
+   * Espande una scheda a tutta riga (id) o chiude quella aperta (null).
+   *
+   * Animazione in tre parti, tutte insieme:
+   *  - la scheda che si apre "cresce" dalla sua vecchia posizione e dimensione
+   *    (spostamento + ritaglio che si allarga, senza deformare il testo);
+   *  - le altre schede scivolano nei nuovi posti, con un piccolo ritardo
+   *    che aumenta con la distanza, così il riordino si legge come un'onda;
+   *  - la pagina scorre per mettere la scheda aperta al centro dello schermo.
    */
   setExpanded(id, { scroll = true } = {}) {
     if (id === this.expandedId) return;
     const motion = !reducedMotion();
+    const DURATION = 520;
+    const SPRING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-    // FIRST: posizioni prima del cambio
+    // FIRST: posizioni di tutte le schede prima del cambio
     const before = new Map();
     if (motion) {
-      for (const [cid, el] of this.cards) {
-        if (!el.isConnected) continue;
-        const r = el.getBoundingClientRect();
-        if (this.inViewport(r)) before.set(cid, r);
+      for (const [cid, card] of this.cards) {
+        if (card.isConnected && !card.classList.contains('leaving')) before.set(cid, card.getBoundingClientRect());
       }
     }
 
@@ -306,34 +312,81 @@ export class Grid {
     const el = this.cards.get(id);
     if (el) this.applyExpanded(el, true);
 
+    // Dove dovrà scorrere la pagina (calcolato sul layout finale)
+    const focusCard = el || prev;
+    let scrollTarget = null;
+    if (scroll && focusCard) {
+      const r = focusCard.getBoundingClientRect();
+      const fits = r.height < window.innerHeight - 48;
+      const top = window.scrollY + r.top;
+      scrollTarget = fits ? top - (window.innerHeight - r.height) / 2 : top - 24;
+      // chiudendo, si scorre solo se la scheda è finita fuori dallo schermo
+      if (!el && r.top >= 0 && r.bottom <= window.innerHeight) scrollTarget = null;
+    }
+
     if (motion) {
-      // LAST + INVERT + PLAY per le schede che si sono solo spostate
-      for (const [cid, r] of before) {
+      const origin = el ? before.get(id) : null;
+      const now = el?.getBoundingClientRect();
+
+      for (const [cid, r0] of before) {
         const card = this.cards.get(cid);
-        if (!card || card === el || card === prev) continue;
-        const now = card.getBoundingClientRect();
-        const dx = r.left - now.left;
-        const dy = r.top - now.top;
+        if (!card) continue;
+        const r1 = card.getBoundingClientRect();
+        const visible = this.inViewport(r0) || this.inViewport(r1);
+        if (!visible) continue;
+        const dx = r0.left - r1.left;
+        const dy = r0.top - r1.top;
+        card.getAnimations().forEach(a => (a.id === 'flip' || a.id === 'grow') && a.cancel());
+
+        if (card === el) {
+          // Cresce dalla vecchia scheda: parte ritagliata alla vecchia misura
+          const right = Math.max(0, r1.width - r0.width);
+          const bottom = Math.max(0, r1.height - r0.height);
+          const a = card.animate([
+            { transform: `translate(${dx}px, ${dy}px)`, clipPath: `inset(0 ${right}px ${bottom}px 0 round 14px)` },
+            { transform: 'none', clipPath: 'inset(0 0 0 0 round 14px)' },
+          ], { duration: DURATION, easing: SPRING });
+          a.id = 'grow';
+          continue;
+        }
+        if (card === prev) {
+          // Si richiude: scivola al suo posto con una leggera dissolvenza
+          const a = card.animate([
+            { transform: `translate(${dx}px, ${dy}px) scale(0.98)`, opacity: 0.55 },
+            { transform: 'none', opacity: 1 },
+          ], { duration: DURATION, easing: SPRING });
+          a.id = 'flip';
+          continue;
+        }
         if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
-        card.getAnimations().forEach(a => a.id === 'flip' && a.cancel());
-        const a = card.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 380, easing: EASE });
+        // Onda: le schede più lontane dalla scheda aperta partono un attimo dopo
+        const ref = now || r1;
+        const dist = Math.hypot(r1.left - ref.left, r1.top - ref.top);
+        const a = card.animate(
+          [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }],
+          { duration: DURATION, delay: Math.min(140, dist / 8), easing: SPRING, fill: 'backwards' },
+        );
         a.id = 'flip';
       }
-      // la scheda che cambia forma entra con una piccola dissolvenza
-      for (const card of [el, prev]) {
-        if (!card || !before.has(card.dataset.gameId)) continue;
-        card.animate([{ opacity: 0.4, transform: 'scale(0.985)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
+
+      // Il contenuto della scheda aperta entra dopo che ha iniziato a crescere
+      if (el && origin) {
+        const body = el.querySelector('.details-body');
+        body?.animate(
+          [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 380, delay: 160, easing: SPRING, fill: 'backwards' },
+        );
       }
     }
 
-    // porta la scheda espansa nella parte visibile dello schermo
-    if (el && scroll) {
-      requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect();
-        if (r.top < 80 || r.bottom > window.innerHeight) {
-          el.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: r.height > window.innerHeight - 100 ? 'start' : 'nearest' });
-        }
-      });
+    // Porta la scheda al centro dello schermo e le dà il focus (utile da tastiera)
+    if (scrollTarget !== null) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: Math.max(0, Math.min(max, scrollTarget)), behavior: motion ? 'smooth' : 'auto' });
+    }
+    if (el) {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({ preventScroll: true });
     }
   }
 
@@ -432,9 +485,8 @@ export class Grid {
     if (el) {
       el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
       await new Promise(r => setTimeout(r, reducedMotion() ? 0 : 280));
-      this.setExpanded(chosen.id, { scroll: false });
+      this.setExpanded(chosen.id);
       this.highlight(chosen.id, { pop: true });
-      el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
     }
     return chosen;
   }

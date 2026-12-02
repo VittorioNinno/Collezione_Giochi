@@ -465,10 +465,14 @@
   cursor: pointer;
 }
 
+.game-card:focus { outline: none; }
+.game-card:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+
 /* ---------- Scheda espansa: occupa l'intera riga ----------
    A sinistra titolo, dati ed etichette; a destra la descrizione. */
 .game-card.expanded {
   grid-column: 1 / -1;
+  z-index: 2; /* resta sopra alle schede che le scivolano accanto durante l'animazione */
   display: grid;
   grid-template-columns: minmax(280px, 380px) 1fr;
   grid-template-rows: auto auto 1fr;
@@ -671,11 +675,12 @@
 .card-details.open .chevron-btn { background: var(--accent-soft); border-color: rgba(245, 158, 11, 0.4); color: var(--accent-bright); }
 .card-details.open .chevron-btn i { transform: rotate(180deg); }
 
+/* Niente transizione CSS qui: l'apertura è animata da js/grid.js, che deve poter
+   misurare subito l'altezza finale della scheda per centrarla e far scivolare le altre */
 .details-collapse {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.28s var(--ease-in-out), opacity 0.2s ease;
 }
 .card-details.open .details-collapse { grid-template-rows: 1fr; opacity: 1; }
 .details-collapse-inner { overflow: hidden; min-height: 0; }
