@@ -8,7 +8,7 @@
  *  3. ridisegna solo se qualcosa è cambiato (nessun lampeggio).
  */
 import { STATUSES, SORTS, PRESETS, DURATIONS, DIFFICULTIES, GENRES, AUTO_TAGS, TAG_COLORS, normalizeGame } from './data.js';
-import { hasApi, readCache, fetchGames, fetchFallback } from './api.js';
+import { hasApi, readCache, fetchGames, fetchFallback, saveGame } from './api.js';
 import { createState, persistState, resetState, activeFilterCount, filterGames } from './filters.js';
 import { Grid } from './grid.js';
 import { Editor } from './editor.js';
@@ -28,6 +28,7 @@ class App {
     this.grid = new Grid($('#games-grid'), {
       onEdit: game => this.editor.open(game),
       onPick: id => this.evening.toggle(id),
+      onMove: (game, button) => this.moveToCollection(game, button),
     });
     this.evening = new Evening({
       getGames: () => this.games,
@@ -114,6 +115,24 @@ class App {
       this.grid.cards.get(game.id)?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
     });
     fetchGames().then(list => this.setGames(list)).catch(() => {});
+  }
+
+  /** "Sposta in Collezione": cambia solo la sezione del gioco, resta nella vista attuale. */
+  async moveToCollection(game, button) {
+    if (button) { button.disabled = true; button.querySelector('i').className = 'ti ti-loader-2 spin'; }
+    const raw = { ...game.raw, s: 'c' };
+    try {
+      await saveGame(game.id, raw);
+      const i = this.games.findIndex(g => g.id === game.id);
+      if (i >= 0) this.games[i] = normalizeGame(raw);
+      this.rawSignature = '';
+      this.updateUI();               // se si sta guardando un'altra sezione, la scheda esce con un'animazione
+      toast(`${game.title} spostato in Collezione`, { icon: 'ti-package-import' });
+      fetchGames().then(list => this.setGames(list)).catch(() => {});
+    } catch (err) {
+      if (button) { button.disabled = false; button.querySelector('i').className = 'ti ti-package-import'; }
+      toast(err.code === 'pin' ? 'Accesso scaduto: rientra nell\'area riservata' : 'Spostamento non riuscito, riprova', { error: true });
+    }
   }
 
   remove(id) {

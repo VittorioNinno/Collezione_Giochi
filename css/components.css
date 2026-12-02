@@ -696,7 +696,8 @@
   color: var(--text-secondary);
 }
 
-/* Pulsante "Modifica" (visibile solo in area riservata) */
+/* Pulsanti "Sposta in Collezione" e "Modifica" (visibili solo in area riservata) */
+.move-btn,
 .edit-btn {
   width: 32px;
   height: 32px;
@@ -1019,6 +1020,7 @@ body.has-evening .container { padding-bottom: 120px; }
   .game-card:hover::after { opacity: 1; }
   .details-trigger:hover { color: var(--text-primary); }
   .details-trigger:hover .chevron-btn { background: rgba(255, 255, 255, 0.09); border-color: var(--border-strong); color: var(--text-primary); }
+  .move-btn:hover { background: rgba(16, 185, 129, 0.14); color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
   .edit-btn:hover { background: var(--accent-soft); color: var(--accent-bright); border-color: rgba(245, 158, 11, 0.4); }
   .pick-btn:hover { background: var(--accent-soft); color: var(--accent-bright); border-color: rgba(245, 158, 11, 0.4); }
   .pick-btn[aria-pressed="true"]:hover { background: var(--accent-bright); color: var(--on-accent); }

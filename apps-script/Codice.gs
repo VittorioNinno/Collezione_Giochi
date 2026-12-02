@@ -285,15 +285,21 @@ function urlDocumento_() {
 }
 
 /* =========================================================================
-   DOCUMENTO STAMPABILE — stesso stile del sito
-   Pagine chiare per la stampa; intestazioni scure e accento ambra come il sito.
+   DOCUMENTO STAMPABILE — versione "carta" dello stile del sito
+   Stessi caratteri, stesso accento ambra, stessa barra colorata della difficoltà
+   e stesse etichette con pallino, ma su fondo chiaro: pensato per la stampa.
    ========================================================================= */
 
 const C = {
-  page: '#0c0e14', surface: '#151923', surfaceTop: '#1b202d', inset: '#f4f5f8',
-  border: '#e3e6ec', text: '#111318', textSoft: '#4b5263', muted: '#6c758c',
-  white: '#f4f6fa', accent: '#f59e0b', accentBright: '#fbbf24', accentDark: '#b45309',
-  easy: '#34d399', med: '#fbbf24', hard: '#fb7185'
+  border: '#e3e6ec', soft: '#f6f7f9', inset: '#f4f5f8',
+  text: '#111318', textSoft: '#4b5263', muted: '#7a8296',
+  accent: '#f59e0b', accentDark: '#b45309'
+};
+/** Difficoltà: barra (come sul sito), testo leggibile su bianco, fondo dell'etichetta. */
+const TONI = {
+  easy: { bar: '#10b981', text: '#047857', bg: '#ecfdf5' },
+  med:  { bar: '#f59e0b', text: '#b45309', bg: '#fffbeb' },
+  hard: { bar: '#f43f5e', text: '#be123c', bg: '#fff1f2' }
 };
 const F = { display: 'Outfit', sans: 'Plus Jakarta Sans' };
 
@@ -312,14 +318,6 @@ const SEZIONI = [
   { code: 'a', label: 'In arrivo', sub: 'Ordinati o in crowdfunding' },
   { code: 's', label: 'In sviluppo', sub: 'Progetti in lavorazione' },
   { code: 'w', label: 'Wishlist', sub: 'Da tenere d\'occhio' }
-];
-const SCORCIATOIE = [
-  { label: 'Per due', test: g => g.pmin <= 2 && g.pmax >= 2 },
-  { label: 'Party e gruppi', test: g => g.tags.indexOf('Party game') > -1 || g.pmax >= 6 },
-  { label: 'Cooperativi', test: g => g.tags.indexOf('Cooperativo') > -1 },
-  { label: 'Partite veloci (fino a 30 min)', test: g => g.dmax <= 30 },
-  { label: 'Serate lunghe (60 min e oltre)', test: g => g.dmax >= 60 },
-  { label: 'In solitario', test: g => g.pmin <= 1 }
 ];
 
 /** Arricchisce un record con i numeri e le categorie automatiche, come fa il sito. */
@@ -342,9 +340,9 @@ function arricchisci_(r) {
 }
 
 function tono_(f) {
-  if (/ifficile/.test(f)) return C.hard;
-  if (/Medio/.test(f)) return C.med;
-  return C.easy;
+  if (/ifficile/.test(f)) return TONI.hard;
+  if (/Medio/.test(f)) return TONI.med;
+  return TONI.easy;
 }
 
 /** Scarica (una volta per esecuzione) le icone PNG pubblicate con il sito. */
@@ -360,13 +358,24 @@ function icona_(nome) {
   return ICONE_[nome];
 }
 
-/** Applica carattere, dimensione e colore a un paragrafo. */
+/**
+ * Applica carattere, dimensione, colore e spaziature a un paragrafo.
+ * Usa setAttributes perché in DocumentApp il paragrafo non ha metodi diretti
+ * per carattere e colore (quelli stanno sul testo). color = null lascia i colori dei singoli pezzi.
+ */
 function stile_(par, font, size, color, opts) {
   opts = opts || {};
-  par.setFontFamily(font).setFontSize(size).setForegroundColor(color)
-    .setBold(!!opts.bold).setItalic(false)
-    .setSpacingBefore(opts.before || 0).setSpacingAfter(opts.after || 0)
-    .setLineSpacing(opts.line || 1.15);
+  const A = DocumentApp.Attribute;
+  const st = {};
+  st[A.FONT_FAMILY] = font;
+  st[A.FONT_SIZE] = size;
+  st[A.BOLD] = !!opts.bold;
+  st[A.ITALIC] = false;
+  if (color) st[A.FOREGROUND_COLOR] = color;
+  par.setAttributes(st);
+  par.setSpacingBefore(opts.before || 0);
+  par.setSpacingAfter(opts.after || 0);
+  par.setLineSpacing(opts.line || 1.15);
   if (opts.align) par.setAlignment(opts.align);
   return par;
 }
@@ -374,6 +383,14 @@ function stile_(par, font, size, color, opts) {
 function padding_(cell, top, right, bottom, left) {
   cell.setPaddingTop(top).setPaddingRight(right).setPaddingBottom(bottom).setPaddingLeft(left);
   return cell;
+}
+
+/** Imposta il testo di un paragrafo e lo restituisce (setText di DocumentApp non restituisce nulla). */
+function testo_(par, text) {
+  text = String(text == null ? '' : text);
+  if (text) par.setText(text);
+  else if (par.getText()) par.clear();   // Docs non accetta setText('') su un paragrafo vuoto
+  return par;
 }
 
 /** Prima riga vuota che DocumentApp crea in ogni cella: la riusiamo. */
@@ -422,13 +439,11 @@ function costruisci_(doc, giochi) {
   const footer = doc.getFooter() || doc.addFooter();
   footer.clear();
   const fp = footer.getNumChildren() ? footer.getChild(0).asParagraph() : footer.appendParagraph('');
-  stile_(fp.setText('La mia collezione di giochi  ·  aggiornata il ' + oggi),
+  stile_(testo_(fp, 'La mia collezione di giochi  ·  aggiornata il ' + oggi),
     F.sans, 8, C.muted, { align: DocumentApp.HorizontalAlignment.RIGHT });
 
   copertina_(body, W, giochi, collezione, oggi);
   const links = [];   // { text, start, end, id } da collegare ai segnalibri alla fine
-  body.appendPageBreak();
-  stasera_(body, W, collezione, links);
   body.appendPageBreak();
   indice_(body, W, giochi, links);
 
@@ -442,7 +457,7 @@ function costruisci_(doc, giochi) {
     lista.forEach(g => { segnalibri[g.id] = scheda_(doc, body, W, g); });
   });
 
-  // Collega titoli dell'indice e degli elenchi alle schede
+  // Collega i titoli dell'indice alle schede
   links.forEach(l => {
     const bm = segnalibri[l.id];
     if (bm) l.text.setLinkUrl(l.start, l.end, '#bookmark=' + bm.getId());
@@ -455,90 +470,65 @@ function costruisci_(doc, giochi) {
   }
 }
 
-/** Copertina scura con titolo, numeri e legenda della difficoltà. */
+/** Copertina chiara: icona ambra, titolo, numeri delle sezioni e legenda della difficoltà. */
 function copertina_(body, W, giochi, collezione, oggi) {
-  const t = body.appendTable([['']]);
-  t.setBorderWidth(0).setColumnWidth(0, W);
-  const cell = padding_(t.getCell(0, 0), 46, 40, 46, 40).setBackgroundColor(C.page);
-
   const ic = icona_('dice');
-  const p0 = primo_(cell);
-  if (ic) p0.appendInlineImage(ic).setWidth(40).setHeight(40);
-  stile_(p0, F.display, 10, C.accent, { after: 18 });
+  const p0 = body.appendParagraph('');
+  if (ic) p0.appendInlineImage(ic).setWidth(54).setHeight(54);
+  stile_(p0, F.display, 10, C.accent, { before: 120, after: 22 });
 
-  stile_(cell.appendParagraph('LA MIA'), F.display, 14, C.accentBright, { bold: true });
-  stile_(cell.appendParagraph('Collezione di giochi'), F.display, 40, C.white, { bold: true, line: 1.0, after: 10 });
-  stile_(cell.appendParagraph('Edizione stampabile  ·  aggiornata il ' + oggi), F.sans, 11, '#a1a9bc', { after: 34 });
+  stile_(body.appendParagraph('LA MIA'), F.display, 13, C.accent, { bold: true });
+  stile_(body.appendParagraph('Collezione di giochi'), F.display, 40, C.text, { bold: true, line: 1.0, after: 8 });
+  stile_(body.appendParagraph('Edizione stampabile  ·  aggiornata il ' + oggi), F.sans, 11, C.muted, { after: 26 });
+  regola_(body, W, C.accent, 3, 140);
 
   // Numeri principali
   const conta = code => giochi.filter(g => g.s === code).length;
-  const stats = [[String(conta('c')), 'in collezione'], [String(conta('a')), 'in arrivo'],
-    [String(conta('s')), 'in sviluppo'], [String(conta('w')), 'in wishlist']];
-  const st = cell.appendTable([stats.map(s => '')]);
-  st.setBorderWidth(0);
-  stats.forEach((s, i) => {
-    const c = padding_(st.getCell(0, i), 12, 10, 12, 12).setBackgroundColor(C.surfaceTop);
-    st.setColumnWidth(i, (W - 80) / 4);
-    stile_(primo_(c).setText(s[0]), F.display, 26, C.white, { bold: true });
-    stile_(c.appendParagraph(s[1]), F.sans, 9, '#a1a9bc');
+  const stats = [[conta('c'), 'in collezione'], [conta('a'), 'in arrivo'], [conta('s'), 'in sviluppo'], [conta('w'), 'in wishlist']];
+  stile_(body.appendParagraph(''), F.sans, 6, null, { before: 18 });
+  const st = body.appendTable([stats.map(() => '')]);
+  st.setBorderColor('#ffffff').setBorderWidth(3);
+  stats.forEach((d, i) => {
+    st.setColumnWidth(i, W / 4);
+    const c = padding_(st.getCell(0, i), 12, 10, 12, 14).setBackgroundColor(C.inset);
+    stile_(testo_(primo_(c), String(d[0])), F.display, 26, C.text, { bold: true });
+    stile_(c.appendParagraph(d[1]), F.sans, 9, C.muted);
   });
 
   // Legenda difficoltà con i conteggi della collezione
-  stile_(cell.appendParagraph('DIFFICOLTÀ'), F.sans, 8, C.muted, { bold: true, before: 26, after: 6 });
-  const leg = cell.appendParagraph('');
-  LIVELLI.forEach(l => {
-    const n = collezione.filter(g => g.f === l).length;
-    if (!n) return;
-    const dot = leg.appendText('●  ');
-    dot.setForegroundColor(tono_(l));
-    const tx = leg.appendText(l + '  ' + n + '      ');
-    tx.setForegroundColor('#d4d8e2');
-  });
-  stile_(leg, F.sans, 10, '#d4d8e2', { line: 1.6 });
-  // ricolora i pallini (stile_ ha impostato il colore su tutto il paragrafo)
-  const txt = leg.editAsText();
-  const s = txt.getText();
-  for (let i = 0; i < s.length; i++) if (s[i] === '●') {
-    const lv = LIVELLI.find(l => s.indexOf(l, i) === i + 3);
-    txt.setForegroundColor(i, i, tono_(lv || ''));
+  stile_(body.appendParagraph('DIFFICOLTÀ NELLA COLLEZIONE'), F.sans, 8, C.muted, { bold: true, before: 26, after: 8 });
+  const lv = LIVELLI.filter(l => collezione.some(g => g.f === l));
+  if (lv.length) {
+    const lt = body.appendTable([lv.map(() => '')]);
+    lt.setBorderColor('#ffffff').setBorderWidth(3);
+    lv.forEach((l, i) => {
+      lt.setColumnWidth(i, W / lv.length);
+      const t = tono_(l);
+      const c = padding_(lt.getCell(0, i), 7, 6, 7, 8).setBackgroundColor(t.bg);
+      stile_(testo_(primo_(c), String(collezione.filter(g => g.f === l).length)), F.display, 15, t.text, { bold: true });
+      stile_(c.appendParagraph(l), F.sans, 7.5, t.text);
+    });
   }
 
-  stile_(cell.appendParagraph('Come leggere le schede: giocatori, durata in minuti ed età minima; la barra in alto riporta il nome e la difficoltà. Nell\'indice ogni titolo porta alla sua scheda.'),
-    F.sans, 9, C.muted, { before: 26 });
+  stile_(body.appendParagraph('Ogni scheda riporta giocatori, durata in minuti ed età minima; la barra colorata in alto indica la difficoltà. Nell\'indice ogni titolo porta alla sua scheda.'),
+    F.sans, 9, C.muted, { before: 26, line: 1.4 });
 }
 
-/** Fascia scura che apre una sezione o un capitolo. */
-function fascia_(body, W, titolo, sotto) {
+/** Linea colorata sottile (una tabella di una riga, alta pochi punti). */
+function regola_(body, W, colore, spessore, larghezza) {
   const t = body.appendTable([['']]);
-  t.setBorderWidth(0).setColumnWidth(0, W);
-  const c = padding_(t.getCell(0, 0), 16, 20, 16, 20).setBackgroundColor(C.surface);
-  stile_(primo_(c).setText(titolo), F.display, 22, C.white, { bold: true });
-  if (sotto) stile_(c.appendParagraph(sotto), F.sans, 9.5, C.accentBright, { before: 2 });
-  stile_(body.appendParagraph(''), F.sans, 6, C.text);
+  t.setBorderWidth(0).setColumnWidth(0, larghezza || W);
+  const c = padding_(t.getCell(0, 0), 0, 0, 0, 0).setBackgroundColor(colore);
+  stile_(primo_(c), F.sans, Math.max(1, spessore - 1), null, { line: 1 });
+  return t;
 }
 
-/** "Cosa giochiamo stasera?": elenchi pronti con i titoli collegati alle schede. */
-function stasera_(body, W, collezione, links) {
-  fascia_(body, W, 'Cosa giochiamo stasera?', 'Scorciatoie dalla collezione, come sul sito');
-  SCORCIATOIE.forEach(sc => {
-    const lista = collezione.filter(sc.test);
-    if (!lista.length) return;
-    const h = body.appendParagraph('');
-    h.appendText(sc.label + '  ');
-    h.appendText(String(lista.length));
-    stile_(h, F.display, 13, C.text, { bold: true, before: 10, after: 4 });
-    h.editAsText().setForegroundColor(sc.label.length + 2, h.getText().length - 1, C.accentDark);
-
-    const p = body.appendParagraph('');
-    stile_(p, F.sans, 9.5, C.textSoft, { line: 1.45, after: 4 });
-    const text = p.editAsText();
-    lista.forEach((g, i) => {
-      const start = text.getText().length;
-      text.appendText(g.t);
-      links.push({ text: text, start: start, end: start + g.t.length - 1, id: g.id });
-      if (i < lista.length - 1) text.appendText('  ·  ');
-    });
-  });
+/** Apertura di una sezione: titolo grande, sottotitolo ambra e linea ambra. */
+function fascia_(body, W, titolo, sotto) {
+  stile_(body.appendParagraph(titolo), F.display, 26, C.text, { bold: true, after: 2 });
+  if (sotto) stile_(body.appendParagraph(sotto), F.sans, 10, C.accentDark, { after: 8 });
+  regola_(body, W, C.accent, 3, 90);
+  stile_(body.appendParagraph(''), F.sans, 8, null);
 }
 
 /** Indice alfabetico su due colonne, con lettere ambra e pallino della difficoltà. */
@@ -557,7 +547,7 @@ function indice_(body, W, giochi, links) {
       const L = /[A-Z]/.test(l) ? l : '#';
       if (L !== lettera) {
         lettera = L;
-        const lp = primo ? primo_(cell).setText(L) : cell.appendParagraph(L);
+        const lp = primo ? testo_(primo_(cell), L) : cell.appendParagraph(L);
         stile_(lp, F.display, 12, C.accent, { bold: true, before: primo ? 0 : 8, after: 2 });
         primo = false;
       }
@@ -567,7 +557,7 @@ function indice_(body, W, giochi, links) {
       p.appendText('   ' + g.giocatori + ' · ' + g.durata);
       stile_(p, F.sans, 8.5, C.muted, { line: 1.25, after: 1 });
       const tx = p.editAsText();
-      tx.setForegroundColor(0, 0, tono_(g.f));
+      tx.setForegroundColor(0, 0, tono_(g.f).bar);
       tx.setForegroundColor(3, 3 + g.t.length - 1, C.text);
       tx.setBold(3, 3 + g.t.length - 1, true);
       links.push({ text: tx, start: 3, end: 3 + g.t.length - 1, id: g.id });
@@ -577,9 +567,8 @@ function indice_(body, W, giochi, links) {
 
 /** Rende quasi invisibile un paragrafo vuoto obbligatorio (prima o dopo una tabella annidata). */
 function minuscolo_(par) {
-  par.setText('');
-  par.setFontSize(1).setSpacingBefore(0).setSpacingAfter(0).setLineSpacing(1);
-  return par;
+  if (par.getText()) par.clear();
+  return stile_(par, F.sans, 1, null, { line: 1 });
 }
 
 /** Tabella senza bordi dentro una cella, con colonne di larghezza data. */
@@ -595,33 +584,40 @@ function annidata_(cell, larghezze) {
 }
 
 /**
- * Scheda di un gioco, come sul sito:
- * barra scura con titolo e difficoltà, riquadro con giocatori/durata/età,
- * etichette con pallino colorato e descrizione.
+ * Scheda di un gioco, versione carta della scheda del sito:
+ * barra colorata della difficoltà, titolo con etichetta della difficoltà,
+ * riquadro con giocatori/durata/età, etichette con pallino e descrizione.
  * È una tabella a una colonna; le righe con più colonne usano tabelle annidate
  * (DocumentApp non sa unire le celle in modo affidabile).
  */
 function scheda_(doc, body, W, g) {
-  const t = body.appendTable([[''], [''], [''], ['']]);
+  const tono = tono_(g.f);
+  const t = body.appendTable([[''], [''], [''], [''], ['']]);
   t.setBorderColor(C.border).setBorderWidth(0.75).setColumnWidth(0, W);
   const inner = W - 2;
 
-  // Riga 1: titolo + difficoltà su fondo scuro
-  const c0 = padding_(t.getCell(0, 0), 0, 0, 0, 0).setBackgroundColor(C.surfaceTop);
-  const head = annidata_(c0, [inner * 0.72, inner * 0.28]);
-  const tc = padding_(head.getCell(0, 0), 10, 8, 10, 12).setBackgroundColor(C.surfaceTop);
-  const titolo = stile_(primo_(tc).setText(g.t), F.display, 14, C.white, { bold: true });
+  // Riga 0: barra colorata della difficoltà, come la linea in cima alle schede del sito
+  const c0 = padding_(t.getCell(0, 0), 0, 0, 0, 0).setBackgroundColor(tono.bar);
+  stile_(primo_(c0), F.sans, 2, null, { line: 1 });
+
+  // Riga 1: titolo + etichetta della difficoltà
+  const c1 = padding_(t.getCell(1, 0), 0, 0, 0, 0);
+  const head = annidata_(c1, [inner * 0.74, inner * 0.26]);
+  const tc = padding_(head.getCell(0, 0), 10, 8, 6, 12);
+  const titolo = stile_(testo_(primo_(tc), g.t), F.display, 14, C.text, { bold: true });
   if (g.s !== 'c') {
     const sez = SEZIONI.find(s => s.code === g.s);
-    stile_(tc.appendParagraph(sez.label), F.sans, 8, '#a1a9bc', { before: 2 });
+    stile_(tc.appendParagraph(sez.label), F.sans, 8, C.muted, { before: 2 });
   }
-  const dc = padding_(head.getCell(0, 1), 10, 12, 10, 8).setBackgroundColor(C.surfaceTop)
-    .setVerticalAlignment(DocumentApp.VerticalAlignment.CENTER);
-  stile_(primo_(dc).setText(g.f), F.sans, 9, tono_(g.f), { bold: true, align: DocumentApp.HorizontalAlignment.RIGHT });
+  const dc = padding_(head.getCell(0, 1), 10, 12, 6, 6).setVerticalAlignment(DocumentApp.VerticalAlignment.CENTER);
+  const badge = annidata_(dc, [inner * 0.26 - 18]);
+  const bc = padding_(badge.getCell(0, 0), 3, 6, 3, 6).setBackgroundColor(tono.bg);
+  stile_(testo_(primo_(bc), g.f), F.sans, 8, tono.text, { bold: true, align: DocumentApp.HorizontalAlignment.CENTER });
 
   // Riga 2: giocatori, durata, età
-  const c1 = padding_(t.getCell(1, 0), 6, 10, 6, 10);
-  const stats = annidata_(c1, [(inner - 20) / 3, (inner - 20) / 3, (inner - 20) / 3]);
+  const c2 = padding_(t.getCell(2, 0), 4, 10, 6, 10);
+  const stats = annidata_(c2, [(inner - 20) / 3, (inner - 20) / 3, (inner - 20) / 3]);
+  stats.setBorderColor('#ffffff').setBorderWidth(2);
   [['users', g.giocatori, g.pmax === 1 ? 'giocatore' : 'giocatori'], ['clock', g.durata, 'durata'], ['cake', g.e + '+', 'anni']]
     .forEach((d, i) => {
       const c = padding_(stats.getCell(0, i), 7, 6, 7, 6).setBackgroundColor(C.inset);
@@ -634,21 +630,21 @@ function scheda_(doc, body, W, g) {
     });
 
   // Riga 3: etichette con pallino colorato
-  const c2 = padding_(t.getCell(2, 0), 2, 12, 4, 12);
-  const tp = primo_(c2);
+  const c3 = padding_(t.getCell(3, 0), 2, 12, 4, 12);
+  const tp = primo_(c3);
   g.tags.forEach(tag => {
     tp.appendText('●').setForegroundColor(TAG_COLORI[tag] || '#9ca3af');
     tp.appendText(' ' + tag + '     ').setForegroundColor(C.textSoft);
   });
-  tp.setFontFamily(F.sans).setFontSize(8.5).setSpacingAfter(0).setSpacingBefore(0);
+  stile_(tp, F.sans, 8.5, null, { line: 1.3 });
 
-  // Riga 4: descrizione
-  const c3 = padding_(t.getCell(3, 0), 4, 12, 10, 12);
-  stile_(primo_(c3).setText(g.x || 'Nessuna descrizione.'), F.sans, 9, C.textSoft, { line: 1.3 });
-  if (/\(/.test(g.pl)) stile_(c3.appendParagraph('Giocatori: ' + g.pl), F.sans, 8, C.muted, { before: 4 });
+  // Riga 4: descrizione su fondo appena grigio
+  const c4 = padding_(t.getCell(4, 0), 8, 12, 10, 12).setBackgroundColor(C.soft);
+  stile_(testo_(primo_(c4), g.x || 'Nessuna descrizione.'), F.sans, 9, C.textSoft, { line: 1.35 });
+  if (/\(/.test(g.pl)) stile_(c4.appendParagraph('Giocatori: ' + g.pl), F.sans, 8, C.muted, { before: 4 });
 
   // spazio tra le schede
-  stile_(body.appendParagraph(''), F.sans, 6, C.text);
+  stile_(body.appendParagraph(''), F.sans, 8, null);
 
   return doc.addBookmark(doc.newPosition(titolo, 0));
 }

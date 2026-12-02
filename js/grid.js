@@ -24,7 +24,7 @@ const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 export class Grid {
   /**
    * @param {HTMLElement} root  contenitore della griglia
-   * @param {object} handlers   { onEdit(game) }
+   * @param {object} handlers   { onEdit(game), onPick(id), onMove(game) }
    */
   constructor(root, handlers = {}) {
     this.root = root;
@@ -263,6 +263,7 @@ export class Grid {
             <span class="chevron-btn" aria-hidden="true"><i class="ti ti-chevron-down"></i></span>
           </button>
           <button class="pick-btn" type="button" data-pick aria-pressed="false" aria-label="Aggiungi ${escapeHtml(game.title)} alla serata" title="Aggiungi alla serata"><i class="ti ti-circle-plus"></i></button>
+          ${this.canEdit && game.status !== 'collezione' ? `<button class="move-btn" type="button" data-move aria-label="Sposta ${escapeHtml(game.title)} in Collezione" title="Sposta in Collezione"><i class="ti ti-package-import"></i></button>` : ''}
           ${this.canEdit ? `<button class="edit-btn" type="button" data-edit aria-label="Modifica ${escapeHtml(game.title)}"><i class="ti ti-pencil"></i></button>` : ''}
         </div>
         <div class="details-collapse" id="${detailsId}">
@@ -432,6 +433,12 @@ export class Grid {
 
       if (e.target.closest('[data-pick]')) {
         this.handlers.onPick?.(card.dataset.gameId);
+        return;
+      }
+
+      if (e.target.closest('[data-move]')) {
+        const game = this.games.get(card.dataset.gameId);
+        if (game) this.handlers.onMove?.(game, e.target.closest('[data-move]'));
         return;
       }
 
