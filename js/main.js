@@ -12,6 +12,7 @@ import { hasApi, readCache, fetchGames, fetchFallback } from './api.js';
 import { createState, persistState, resetState, activeFilterCount, filterGames } from './filters.js';
 import { Grid } from './grid.js';
 import { Editor } from './editor.js';
+import { Transfer } from './transfer.js';
 import { $, $$, escapeHtml, debounce, animateNumber, replayClass, toast, reducedMotion } from './ui.js';
 
 class App {
@@ -27,15 +28,23 @@ class App {
     this.editor = new Editor({
       getGames: () => this.games,
       currentStatus: () => (this.state.status === 'tutto' ? 'collezione' : this.state.status),
-      onAuthChange: () => this.refreshMode(),
+      onAuthChange: (canEdit, docUrl) => { this.transfer.setOwner(this.editor.canEdit, docUrl); this.refreshMode(); },
       onSaved: raw => this.upsert(raw),
       onDeleted: id => this.remove(id),
     });
 
+    this.transfer = new Transfer({
+      getGames: () => this.games,
+      getRawGames: () => this.games.map(g => g.raw),
+      onImported: list => this.setGames(list),
+    });
+
     this.buildControls();
     this.bindEvents();
+    this.transfer.setOwner(this.editor.canEdit);
     this.refreshMode(false);
     this.load();
+    this.editor.verifySavedPin();
   }
 
   /* ================================================================== */
@@ -318,6 +327,12 @@ class App {
     indicator.style.width = `${active.offsetWidth}px`;
     indicator.style.height = `${active.offsetHeight}px`;
     indicator.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    // sul telefono le schede scorrono di lato: porta in vista quella attiva
+    const bar = $('#status-tabs');
+    if (bar.scrollWidth > bar.clientWidth) {
+      const target = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+      bar.scrollTo({ left: Math.max(0, target), behavior: animate && !reducedMotion() ? 'smooth' : 'auto' });
+    }
     if (!animate || !this.indicatorReady) {
       void indicator.offsetWidth;
       indicator.style.transition = '';

@@ -442,7 +442,12 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
   gap: 18px;
-  align-items: start;
+  /* stretch: le schede della stessa riga hanno tutte la stessa altezza;
+     "Di che cosa parla" resta allineato in fondo grazie a margin-top: auto */
+  align-items: stretch;
+  /* "dense": quando una scheda si espande a tutta riga, le successive
+     riempiono i posti rimasti liberi invece di lasciare buchi */
+  grid-auto-flow: row dense;
 }
 
 .game-card {
@@ -457,6 +462,43 @@
   gap: 14px;
   box-shadow: var(--shadow-card), inset 0 1px 0 var(--highlight-top);
   transition: transform 0.22s var(--ease-out), border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+/* ---------- Scheda espansa: occupa l'intera riga ----------
+   A sinistra titolo, dati ed etichette; a destra la descrizione. */
+.game-card.expanded {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) 1fr;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "header details"
+    "meta   details"
+    "tags   details";
+  column-gap: 26px;
+  row-gap: 14px;
+  border-color: rgba(245, 158, 11, 0.35);
+  background:
+    radial-gradient(ellipse 60% 120% at 100% 0%, rgba(245, 158, 11, 0.06), transparent 60%),
+    linear-gradient(180deg, var(--bg-surface-top) 0%, var(--bg-surface) 100%);
+}
+.game-card.expanded .card-header { grid-area: header; }
+.game-card.expanded .card-meta   { grid-area: meta; }
+.game-card.expanded .card-tags   { grid-area: tags; align-content: flex-start; }
+.game-card.expanded .card-details {
+  grid-area: details;
+  margin-top: 0;
+  padding: 0 0 0 26px;
+  border-top: 0;
+  border-left: 1px solid var(--border-subtle);
+}
+.game-card.expanded .game-title { font-size: 1.35rem; }
+.game-card.expanded .details-body {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  opacity: 0.88;
 }
 
 /* Barra colorata in alto, legata alla difficoltà */
@@ -785,6 +827,20 @@
 .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .modal-actions-right { display: flex; gap: 8px; margin-left: auto; }
 
+/* ---------- Riepilogo importazione ---------- */
+.import-summary { display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); }
+.import-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.import-stat {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.import-stat b { display: block; font-family: var(--font-display); font-size: 1.5rem; color: var(--text-primary); line-height: 1.1; }
+.import-stat.new b { color: var(--accent-bright); }
+.import-list { max-height: 160px; overflow: auto; padding-left: 18px; color: var(--text-primary); }
+.import-list li { margin: 2px 0; }
+
 /* ---------- Avvisi a comparsa ---------- */
 .toast-stack {
   position: fixed;
@@ -849,6 +905,7 @@
   .chip:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--border-strong); color: var(--text-primary); transform: translateY(-1px); }
   .chip.active:hover { background: rgba(245, 158, 11, 0.2); color: var(--accent-bright); }
   .stepper button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .game-card.expanded:hover { transform: none; }
   .game-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
   .game-card:hover::after { opacity: 1; }
   .details-trigger:hover { color: var(--text-primary); }
@@ -859,13 +916,64 @@
 }
 
 /* ---------- Schermi piccoli ---------- */
+/* Su schermi stretti la scheda espansa torna in colonna */
+@media (max-width: 760px) {
+  .game-card.expanded { display: flex; }
+  .game-card.expanded .card-details { padding: 10px 0 0; border-left: 0; border-top: 1px solid var(--border-subtle); }
+}
+
+/* ---------- Telefono ----------
+   L'intestazione diventa più compatta: schede di stato e scorciatoie
+   scorrono in orizzontale su una riga, i pulsanti si allineano su una griglia. */
 @media (max-width: 640px) {
-  .collection-header { padding: 16px; }
+  .collection-header { padding: 14px; gap: 12px; border-radius: 12px; margin-bottom: 16px; }
+  .brand-icon { width: 36px; height: 36px; font-size: 1.2rem; }
+  .title-text h1 { font-size: 1.35rem; }
+
+  /* righe che scorrono di lato, senza barra visibile e con dissolvenza sul bordo */
+  .status-tabs,
+  .quick-presets {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .status-tabs::-webkit-scrollbar,
+  .quick-presets::-webkit-scrollbar { display: none; }
+  .status-tabs { width: 100%; }
+  .tab { flex: 0 0 auto; padding: 7px 11px; }
+  .quick-presets {
+    margin: 0 -14px;
+    padding: 0 14px 2px;
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 24px), transparent 100%);
+  }
+  .quick-presets .chip, .presets-label { flex: 0 0 auto; white-space: nowrap; }
+
+  /* barra strumenti: ricerca su tutta la riga, poi pulsanti a coppie */
+  .toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-auto-flow: row dense; }
+  .search-box { grid-column: 1 / -1; min-width: 0; }
+  .toolbar > * { min-width: 0; }
+  .custom-select, .select-trigger, .toolbar .btn-secondary, .toolbar .btn-primary, .toolbar .btn-ghost { width: 100%; justify-content: center; }
+  .select-trigger #sort-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toolbar { align-items: stretch; }
+  .toolbar .select-trigger, .toolbar .btn-secondary, .toolbar .btn-primary, .toolbar .btn-ghost {
+    padding: 10px 8px; font-size: 0.82rem; white-space: nowrap; gap: 6px;
+  }
+  .toolbar .btn-primary i { font-size: 1.05rem; }
+  .select-menu { left: 0; right: auto; }
+  .btn-add { grid-column: 1 / -1; }
+  .toolbar .btn-ghost { border: 1px solid var(--border-subtle); }
+
   .filter-row { grid-template-columns: 1fr; gap: 8px; }
+  .advanced-filters { padding: 14px; }
+  .games-grid { gap: 12px; }
+  .game-card { padding: 16px 14px 12px; }
   .field-grid { grid-template-columns: 1fr 1fr; }
   .field-grid .field:last-child { grid-column: 1 / -1; }
-  .status-tabs { width: 100%; }
-  .tab { flex: 1 1 auto; justify-content: center; }
-  .search-box { min-width: 100%; }
   .modal-body { padding: 18px; }
+  .site-footer .btn-ghost { padding: 8px 10px; }
+  .toast-stack { width: calc(100% - 32px); }
+  .toast { max-width: 100%; }
 }

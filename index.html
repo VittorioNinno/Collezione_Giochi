@@ -131,9 +131,31 @@
     </main>
 
     <footer class="site-footer">
+      <!-- Esportazione: disponibile per tutti -->
+      <button id="export-csv" class="btn-ghost" type="button">
+        <i class="ti ti-file-spreadsheet" aria-hidden="true"></i><span>Esporta CSV</span>
+      </button>
+      <button id="export-json" class="btn-ghost" type="button">
+        <i class="ti ti-braces" aria-hidden="true"></i><span>Esporta JSON</span>
+      </button>
+
+      <!-- Strumenti dell'area riservata (visibili solo dopo il PIN) -->
+      <span class="footer-tools" id="owner-tools" hidden>
+        <button id="import-button" class="btn-ghost" type="button">
+          <i class="ti ti-file-import" aria-hidden="true"></i><span>Importa</span>
+        </button>
+        <button id="doc-update" class="btn-ghost" type="button">
+          <i class="ti ti-refresh" aria-hidden="true"></i><span>Aggiorna documento</span>
+        </button>
+        <a id="doc-open" class="btn-ghost" href="#" target="_blank" rel="noopener" hidden>
+          <i class="ti ti-file-text" aria-hidden="true"></i><span>Apri documento</span>
+        </a>
+      </span>
+
       <button id="lock-button" class="btn-ghost" type="button" hidden>
         <i class="ti ti-lock" aria-hidden="true"></i><span>Area riservata</span>
       </button>
+      <input id="import-file" type="file" accept=".csv,.json,text/csv,application/json" hidden />
     </footer>
   </div>
 
@@ -217,6 +239,25 @@
         <div class="modal-actions-right">
           <button type="button" class="btn-ghost" data-close>Annulla</button>
           <button type="submit" id="f-save" class="btn-primary"><i class="ti ti-check" aria-hidden="true"></i><span>Salva</span></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== FINESTRA: IMPORTAZIONE ===================== -->
+  <dialog id="import-dialog" class="modal modal-sm" aria-labelledby="import-title">
+    <form id="import-form" class="modal-body" novalidate>
+      <div class="modal-head">
+        <span class="modal-icon"><i class="ti ti-file-import" aria-hidden="true"></i></span>
+        <h2 id="import-title">Importa giochi</h2>
+      </div>
+      <div id="import-summary" class="import-summary"></div>
+      <p id="import-error" class="form-error" aria-live="polite"></p>
+      <div class="modal-actions">
+        <span></span>
+        <div class="modal-actions-right">
+          <button type="button" class="btn-ghost" data-close>Annulla</button>
+          <button type="submit" id="import-submit" class="btn-primary"><i class="ti ti-check" aria-hidden="true"></i><span>Importa</span></button>
         </div>
       </div>
     </form>

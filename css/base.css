@@ -128,9 +128,14 @@ button { cursor: pointer; }
 .site-footer {
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
   padding-top: 36px;
 }
+.footer-tools { display: contents; }
+.site-footer a.btn-ghost { text-decoration: none; }
 
 @media (max-width: 640px) {
-  .container { padding: 16px; }
+  .container { padding: 16px 16px 84px; } /* spazio in fondo per il pulsante "torna su" */
 }

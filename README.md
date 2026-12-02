@@ -26,9 +26,11 @@ sul sito al successivo caricamento della pagina.
 │   ├── filters.js        Stato dei filtri, filtro e ordinamento
 │   ├── grid.js           Griglia delle schede senza tremolio (animazioni FLIP, entrata, uscita)
 │   ├── editor.js         Area riservata e modulo per aggiungere/modificare/eliminare
+│   ├── transfer.js       Esporta (CSV, JSON), Importa da file, aggiornamento del documento
 │   └── ui.js             Strumenti comuni: avvisi, finestre, numeri animati
 ├── data/
 │   └── games.json        Copia di riserva usata se il foglio non risponde
+├── assets/doc/           Icone usate dal documento stampabile (scaricate dallo script)
 └── apps-script/
     └── Codice.gs         Codice dell'app web da incollare in Apps Script (non serve al sito)
 ```
@@ -42,7 +44,7 @@ sul sito al successivo caricamento della pagina.
 | Scorciatoie "Stasera" | `js/data.js`, `PRESETS` |
 | Filtri di durata | `js/data.js`, `DURATIONS` |
 | Indirizzo dell'app web | `config.js`, `apiUrl` |
-| PIN dell'area riservata | in Apps Script, riga `const PIN = …` (poi aggiorna il deployment) |
+| PIN dell'area riservata | nel foglio, menu **Collezione → Imposta PIN** (non è scritto nel codice) |
 
 ## Provare il sito sul computer
 
@@ -58,3 +60,17 @@ poi apri http://localhost:8000
 
 Il sito è statico: basta caricare questi file sul ramo `main` del repository e attivare
 GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `/ (root)`).
+
+## Documento stampabile
+
+Lo script del foglio crea e aggiorna il Google Doc "Collezione Giochi – Edizione stampabile":
+dal menu **Collezione → Aggiorna documento ora**, ogni notte (solo se il foglio è cambiato)
+e circa un minuto dopo ogni salvataggio dal sito. Dal sito, nell'area riservata, ci sono
+anche i pulsanti **Aggiorna documento** e **Apri documento**.
+
+## PIN
+
+Il PIN non compare né nel sito né nel codice dello script: è salvato nelle proprietà
+dello script. Dopo l'accesso il browser conserva solo un gettone ricavato dal PIN; cambiando
+il PIN tutti i gettoni smettono di funzionare. Dopo 10 tentativi sbagliati la scrittura si
+blocca per 10 minuti.

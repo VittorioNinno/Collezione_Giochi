@@ -635,9 +635,10 @@
   "e": 12,
   "f": "Medio",
   "g": [
+   "Strategico",
    "Carte"
   ],
-  "x": "Un gioco di carte competitivo e strategico in cui i giocatori costruiscono un Grimorio magico strutturato a pila verticale. A ogni turno, si deve posizionare una carta in cima al proprio Grimorio rispettando un vincolo di soglia numerica crescente, oppure sacrificare carte dalla mano per abbassare la soglia o attivare effetti. Ogni scuola elementale (Fuoco, Acqua, Natura, Aria) ha uno stile asimmetrico basato su simboli magici come Ruptura o Celeritas. L'obiettivo è gestire strategicamente il mana e la mano di carte per realizzare la sequenza arcana perfetta, culminando con l'evocazione della potente Magia Unica, un incantesimo supremo che ignora le regole e garantisce un vantaggio decisivo nel calcolo del punteggio finale."
+  "x": "Un gioco di carte competitivo ambientato nel continente di Arcadium, dove gli Emissari di quattro Scuole elementali (Ignis Imperium del Fuoco, Dominus Aquae dell'Acqua, Regnum Naturae della Natura e Custodes Aeris dell'Aria) si sfidano nel Duello Arcano per il titolo di Dominus Grimorii. Ogni giocatore costruisce il proprio Grimorio, una pila di incantesimi in cui conta solo la carta in cima: ogni nuova carta deve avere un valore uguale o superiore. A ogni turno si sceglie se giocare normalmente, scartare carte per dimezzare la soglia o per Trascendere e ignorarla, oppure passare. I simboli (Ruptura, Iteratio, Celeritas, Vinculum, Mutabilis) danno a ogni Scuola uno stile diverso: il Fuoco distrugge i Grimori avversari, l'Acqua controlla e ruba, la Natura premia il Grimorio puro, l'Aria scompiglia mani e turni. Con almeno 5 carte della propria Scuola si può evocare la Magia Unica, l'incantesimo supremo della fazione. Vince subito chi raccoglie 15 carte della propria Scuola; altrimenti, a mazzo finito, chi ha più punti."
  },
  {
   "id": "dos",

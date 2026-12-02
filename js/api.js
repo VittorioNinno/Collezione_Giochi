@@ -66,16 +66,22 @@ export async function fetchFallback() {
 
 /* ---------- PIN dell'area riservata ---------- */
 
-export const getPin = () => store.get(CONFIG.storage.pin) || '';
-export const savePin = pin => store.set(CONFIG.storage.pin, pin);
-export const clearPin = () => store.remove(CONFIG.storage.pin);
+/* Il PIN non viene mai salvato: dopo l'accesso lo script restituisce un "gettone"
+   (firma del PIN con una chiave segreta) e il browser conserva solo quello. */
+export const getToken = () => store.get(CONFIG.storage.token) || '';
+export const saveToken = token => store.set(CONFIG.storage.token, token);
+export const clearToken = () => store.remove(CONFIG.storage.token);
+store.remove('collezione:pin'); // pulizia: versioni precedenti salvavano il PIN
 
-/** Invia un'azione di scrittura al foglio. */
-async function post(body, pin = getPin()) {
+/**
+ * Invia un'azione di scrittura al foglio.
+ * @param {object} auth  { pin } solo al primo accesso, altrimenti il gettone salvato
+ */
+async function post(body, auth = { token: getToken() }) {
   if (!hasApi) throw new ApiError('offline');
   let json;
   try {
-    const res = await fetch(CONFIG.apiUrl, { method: 'POST', body: JSON.stringify({ ...body, pin }) });
+    const res = await fetch(CONFIG.apiUrl, { method: 'POST', body: JSON.stringify({ ...body, ...auth }) });
     json = await res.json();
   } catch (err) {
     throw new ApiError('rete', err.message);
@@ -84,9 +90,12 @@ async function post(body, pin = getPin()) {
   return json;
 }
 
-export const checkPin = pin => post({ action: 'check' }, pin);
+export const checkPin = pin => post({ action: 'check' }, { pin });      // → { ok, token, docUrl }
+export const checkToken = () => post({ action: 'check' });               // → { ok, token, docUrl }
 export const saveGame = (id, game) => post({ action: 'save', id, game });
 export const deleteGame = id => post({ action: 'delete', id });
+export const importGames = games => post({ action: 'import', games });  // → { ok, added, skipped }
+export const updateDocument = () => post({ action: 'doc' });            // → { ok, docUrl }
 
 /* ---------- Filtri salvati ---------- */
 

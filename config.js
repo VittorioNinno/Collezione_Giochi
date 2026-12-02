@@ -16,6 +16,6 @@ export const CONFIG = {
   storage: {
     cache: 'collezione:cache',     // ultima lista scaricata (apertura istantanea)
     filters: 'collezione:filtri',  // filtri scelti
-    pin: 'collezione:pin',         // PIN dell'area riservata (solo sui tuoi dispositivi)
+    token: 'collezione:accesso',   // gettone dell'area riservata (il PIN non viene salvato)
   },
 };

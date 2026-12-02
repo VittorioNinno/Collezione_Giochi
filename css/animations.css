@@ -35,6 +35,10 @@
 }
 .btn-primary.rolling i { animation: diceRoll 0.45s cubic-bezier(0.3, 0.9, 0.4, 1) infinite; }
 
+/* Icona che gira (es. "Aggiorna documento" in corso) */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { display: inline-block; animation: spin 0.9s linear infinite; }
+
 /* Scheda estratta: piccolo "salto" e alone che pulsa due volte */
 @keyframes pickPop {
   0%   { transform: scale(0.97); }

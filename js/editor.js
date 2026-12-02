@@ -2,11 +2,12 @@
  * editor.js — area riservata (PIN) e modulo per aggiungere, modificare ed eliminare giochi.
  */
 import { STATUSES, STATUS_TO_CODE, DIFFICULTIES, GENRES, TAG_COLORS, slugify } from './data.js';
-import { checkPin, saveGame, deleteGame, savePin, clearPin, getPin, hasApi } from './api.js';
+import { checkPin, checkToken, saveGame, deleteGame, saveToken, clearToken, getToken, hasApi } from './api.js';
 import { $, escapeHtml, toast, openDialog, closeDialog, wireDialog, replayClass } from './ui.js';
 
 const ERRORS = {
-  pin: 'PIN non valido: esci dall\'area riservata ed entra di nuovo.',
+  pin: 'Accesso scaduto (il PIN è cambiato): esci dall\'area riservata ed entra di nuovo.',
+  bloccato: 'Troppi tentativi sbagliati: riprova tra 10 minuti.',
   esiste: 'Questo gioco è già nel catalogo.',
   rete: 'Non riesco a raggiungere il foglio. Controlla la connessione e riprova.',
 };
@@ -33,7 +34,7 @@ export class Editor {
   }
 
   get canEdit() {
-    return hasApi && Boolean(getPin());
+    return hasApi && Boolean(getToken());
   }
 
   /* ---------- Area riservata ---------- */
@@ -45,7 +46,7 @@ export class Editor {
 
     lockBtn.addEventListener('click', () => {
       if (this.canEdit) {
-        clearPin();
+        clearToken();
         this.updateLockButton();
         this.app.onAuthChange(false);
         toast('Modifica disattivata', { icon: 'ti-lock' });
@@ -64,18 +65,40 @@ export class Editor {
       const btn = $('#pin-submit');
       btn.disabled = true;
       try {
-        await checkPin(pin);
-        savePin(pin);
+        const res = await checkPin(pin);
+        if (!res.token) throw Object.assign(new Error('script'), { code: 'script' });
+        saveToken(res.token);
         closeDialog(this.pinDialog);
         this.updateLockButton();
-        this.app.onAuthChange(true);
+        this.app.onAuthChange(true, res.docUrl);
         toast('Ora puoi aggiungere e modificare i giochi', { icon: 'ti-lock-open' });
       } catch (err) {
-        this.fail('#pin-error', err.code === 'pin' ? 'PIN sbagliato.' : ERRORS.rete, '#pin-input');
+        const msg = {
+          pin: 'PIN sbagliato.',
+          bloccato: ERRORS.bloccato,
+          nopin: 'Nessun PIN impostato: nel foglio usa il menu Collezione → Imposta PIN.',
+          script: 'Lo script del foglio è da aggiornare all\'ultima versione.',
+        }[err.code] || ERRORS.rete;
+        this.fail('#pin-error', msg, '#pin-input');
       } finally {
         btn.disabled = false;
       }
     });
+  }
+
+  /** All'avvio, se c'è un PIN salvato, lo verifica in silenzio e recupera il link al documento. */
+  async verifySavedPin() {
+    if (!this.canEdit) return;
+    try {
+      const res = await checkToken();
+      this.app.onAuthChange(true, res.docUrl);
+    } catch (err) {
+      if (err.code === 'pin' || err.code === 'nopin') {   // PIN cambiato: si esce dall'area riservata
+        clearToken();
+        this.updateLockButton();
+        this.app.onAuthChange(false);
+      }
+    }
   }
 
   updateLockButton() {

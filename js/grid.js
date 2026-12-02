@@ -12,6 +12,9 @@
  *  - solo le schede nuove fanno l'animazione di entrata;
  *  - le schede che escono svaniscono sul posto invece di sparire di colpo;
  *  - una scheda viene ridisegnata solo se i suoi dati sono cambiati.
+ *
+ * Un clic su una scheda la espande a tutta riga (descrizione accanto ai dati);
+ * un altro clic la richiude. Si espande una scheda alla volta.
  */
 import { STATUSES, TAG_COLORS, difficultyTone } from './data.js';
 import { escapeHtml, reducedMotion } from './ui.js';
@@ -29,6 +32,7 @@ export class Grid {
     this.cards = new Map();      // id → elemento della scheda
     this.games = new Map();      // id → gioco mostrato
     this.highlightedId = null;
+    this.expandedId = null;      // scheda espansa a tutta riga
     this.canEdit = false;
     this.showStatus = false;
     this.firstRender = true;
@@ -65,6 +69,7 @@ export class Grid {
 
     // 2) Schede che escono: svaniscono sul posto
     const nextIds = new Set(list.map(g => g.id));
+    if (this.expandedId && !nextIds.has(this.expandedId)) this.expandedId = null;
     const leaving = [];
     for (const [id, el] of this.cards) {
       if (!nextIds.has(id) && el.isConnected) leaving.push([id, el]);
@@ -204,15 +209,14 @@ export class Grid {
 
   updateCard(el, game) {
     if (el.dataset.key === this.cardKey(game)) return;   // nulla da cambiare: niente ridisegno
-    const wasOpen = el.querySelector('.card-details')?.classList.contains('open');
     this.fillCard(el, game);
-    if (wasOpen) el.querySelector('.card-details').classList.add('open');
   }
 
   fillCard(el, game) {
     const tone = difficultyTone(game.difficulty);
     el.className = `game-card tone-${tone}`;
     el.dataset.key = this.cardKey(game);
+    const expanded = this.expandedId === game.id;
 
     const players = game.minPlayers === game.maxPlayers
       ? `${game.minPlayers}`
@@ -268,6 +272,69 @@ export class Grid {
           </div>
         </div>
       </div>`;
+    this.applyExpanded(el, expanded);
+  }
+
+  /** Imposta classi e attributi di una scheda espansa o chiusa. */
+  applyExpanded(el, expanded) {
+    el.classList.toggle('expanded', expanded);
+    el.querySelector('.card-details')?.classList.toggle('open', expanded);
+    el.querySelector('.details-trigger')?.setAttribute('aria-expanded', String(expanded));
+  }
+
+  /**
+   * Espande una scheda a tutta riga (id) o chiude quella aperta (null),
+   * animando lo spostamento delle altre schede.
+   */
+  setExpanded(id, { scroll = true } = {}) {
+    if (id === this.expandedId) return;
+    const motion = !reducedMotion();
+
+    // FIRST: posizioni prima del cambio
+    const before = new Map();
+    if (motion) {
+      for (const [cid, el] of this.cards) {
+        if (!el.isConnected) continue;
+        const r = el.getBoundingClientRect();
+        if (this.inViewport(r)) before.set(cid, r);
+      }
+    }
+
+    const prev = this.cards.get(this.expandedId);
+    if (prev) this.applyExpanded(prev, false);
+    this.expandedId = id;
+    const el = this.cards.get(id);
+    if (el) this.applyExpanded(el, true);
+
+    if (motion) {
+      // LAST + INVERT + PLAY per le schede che si sono solo spostate
+      for (const [cid, r] of before) {
+        const card = this.cards.get(cid);
+        if (!card || card === el || card === prev) continue;
+        const now = card.getBoundingClientRect();
+        const dx = r.left - now.left;
+        const dy = r.top - now.top;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+        card.getAnimations().forEach(a => a.id === 'flip' && a.cancel());
+        const a = card.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 380, easing: EASE });
+        a.id = 'flip';
+      }
+      // la scheda che cambia forma entra con una piccola dissolvenza
+      for (const card of [el, prev]) {
+        if (!card || !before.has(card.dataset.gameId)) continue;
+        card.animate([{ opacity: 0.4, transform: 'scale(0.985)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE });
+      }
+    }
+
+    // porta la scheda espansa nella parte visibile dello schermo
+    if (el && scroll) {
+      requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        if (r.top < 80 || r.bottom > window.innerHeight) {
+          el.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: r.height > window.innerHeight - 100 ? 'start' : 'nearest' });
+        }
+      });
+    }
   }
 
   /** Ridisegna tutte le schede (es. quando si entra o si esce dall'area riservata). */
@@ -291,12 +358,11 @@ export class Grid {
         return;
       }
 
-      const trigger = e.target.closest('.details-trigger');
-      if (trigger) {
-        const details = trigger.closest('.card-details');
-        const open = details.classList.toggle('open');
-        trigger.setAttribute('aria-expanded', String(open));
-      }
+      // Clic in un punto qualsiasi della scheda: espande o richiude.
+      // Non scatta se si sta selezionando del testo (es. per copiarlo).
+      if (window.getSelection()?.toString().trim() && e.target.closest('.details-body')) return;
+      const id = card.dataset.gameId;
+      this.setExpanded(this.expandedId === id ? null : id);
     });
 
     // L'alone segue il puntatore: aggiornato al massimo una volta per fotogramma
@@ -366,10 +432,9 @@ export class Grid {
     if (el) {
       el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' });
       await new Promise(r => setTimeout(r, reducedMotion() ? 0 : 280));
+      this.setExpanded(chosen.id, { scroll: false });
       this.highlight(chosen.id, { pop: true });
-      const details = el.querySelector('.card-details');
-      details.classList.add('open');
-      details.querySelector('.details-trigger').setAttribute('aria-expanded', 'true');
+      el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
     }
     return chosen;
   }
